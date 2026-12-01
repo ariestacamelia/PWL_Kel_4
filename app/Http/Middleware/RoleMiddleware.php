@@ -1,20 +1,24 @@
 <?php
 
-namespace App\Http\Middleware;
-
-use Closure;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use App\Http\Middleware\RoleMiddleware;
 
-class RoleMiddleware
-{
-    public function handle(Request $request, Closure $next, string ...$roles)
-    {
-        $user = $request->user();
-
-        if (! $user || ! $user->is_active || ! in_array($user->role, $roles)) {
-            abort(403, 'Anda tidak memiliki hak akses ke halaman ini.');
-        }
-
-        return $next($request);
-    }
-}
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+        ]);
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
+    })->create();
