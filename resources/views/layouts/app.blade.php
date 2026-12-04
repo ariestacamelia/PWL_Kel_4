@@ -261,8 +261,8 @@
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profil Saya</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <form method="POST" action="{{ route('logout') }}">@csrf
-                                    <button class="dropdown-item text-danger">Logout</button>
+                                <form method="POST" action="{{ route('Keluar') }}">@csrf
+                                    <button class="dropdown-item text-danger">Keluar</button>
                                 </form>
                             </li>
                         </ul>
@@ -296,8 +296,8 @@
                 <ul>
                     <li><a href="{{ route('catalog.index') }}">Katalog Buku</a></li>
                     @guest
-                        <li><a href="{{ route('login') }}">Login</a></li>
-                        <li><a href="{{ route('register') }}">Daftar</a></li>
+                        <li><a href="{{ route('Masuk') }}">Masuk</a></li>
+                        <li><a href="{{ route('Daftar') }}">Daftar</a></li>
                         <li><a href="#" data-chat-toggle>Hubungi Kami</a></li>
                     @else
                         <li><a href="{{ $u->isPembeli() ? route('pembeli.dashboard') : route('dashboard') }}">Dashboard</a></li>
