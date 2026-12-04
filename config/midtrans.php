@@ -20,4 +20,8 @@ return [
     'snap_url' => env('MIDTRANS_IS_PRODUCTION', false)
         ? 'https://app.midtrans.com/snap/v1/transactions'
         : 'https://app.sandbox.midtrans.com/snap/v1/transactions',
+
+    'snap_js' => env('MIDTRANS_IS_PRODUCTION', false)
+    ? 'https://app.midtrans.com/snap/snap.js'
+    : 'https://app.sandbox.midtrans.com/snap/snap.js',    
 ];
