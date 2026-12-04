@@ -5,7 +5,7 @@
     <div class="col-md-6">
         <div class="card"><div class="card-body p-4">
             <h4 class="mb-3 text-center"><i class="bi bi-person-plus"></i> Daftar</h4>
-            <form method="POST" action="{{ route('register') }}">@csrf
+            <form method="POST" action="{{ route('Daftar') }}">@csrf
                 <div class="mb-3"><label class="form-label">Nama lengkap</label>
                     <input name="name" value="{{ old('name') }}" class="form-control" required></div>
                 <div class="mb-3"><label class="form-label">Email</label>

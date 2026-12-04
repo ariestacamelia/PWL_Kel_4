@@ -5,36 +5,50 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function showMasuk() { return view('auth.login'); }
+    public function showMasuk()
+    {
+        return view('auth.login');
+    }
 
     public function Masuk(Request $request)
     {
-        $cred = $request->validate(['email' => 'required|email', 'password' => 'required']);
+        $cred = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
 
         if (Auth::attempt($cred + ['is_active' => true], $request->boolean('remember'))) {
             $request->session()->regenerate();
-            // Pembeli langsung ke katalog; admin/kasir ke dashboard masing-masing.
-            return redirect()->intended(Auth::user()->isPembeli() ? route('catalog.index') : route('dashboard'));
+
+            return redirect()->intended(
+                Auth::user()->isPembeli() ? route('catalog.index') : route('dashboard')
+            );
         }
 
-        return back()->withErrors(['email' => 'Email/password salah atau akun dinonaktifkan.'])->onlyInput('email');
+        return back()->withErrors([
+            'email' => 'Email/password salah atau akun dinonaktifkan.',
+        ])->onlyInput('email');
     }
 
     public function Keluar(Request $request)
     {
-        Auth::Keluar();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()->route('Masuk')->with('success', 'Anda berhasil Keluar.');
     }
 
-    public function showDaftarr() { return view('auth.register'); }
+    public function showDaftar()
+    {
+        return view('auth.register');
+    }
 
-    public function register(Request $request)
+    public function Daftar(Request $request)
     {
         $data = $request->validate([
             'name' => 'required|string|max:100',
@@ -43,8 +57,16 @@ class AuthController extends Controller
             'password' => 'required|string|min:6|confirmed',
         ]);
 
-        $user = User::create($data + ['role' => 'pembeli']);
-        Auth::Masuk($user);
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'phone' => $data['phone'] ?? null,
+            'password' => Hash::make($data['password']),
+            'role' => 'pembeli',
+            'is_active' => true,
+        ]);
+
+        Auth::login($user);
 
         return redirect()->route('catalog.index')->with('success', 'Daftar berhasil, selamat datang!');
     }
