@@ -116,7 +116,7 @@ class PosController extends Controller
     public function updateOrder(Request $request, Transaction $transaction)
     {
         abort_unless($transaction->channel === 'online' && $transaction->payment_status === 'paid', 404);
-        $data = $request->validate(['order_status' => 'required|in:diproses,siap_diambil,selesai']);
+        $data = $request->validate(['order_status' => 'required|in:diproses,siap_diambil,sudah_diambil,selesai']);
         $transaction->update($data);
 
         return back()->with('success', 'Status pesanan diperbarui.');

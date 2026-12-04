@@ -70,6 +70,7 @@
         @forelse($books as $b)
         <div class="col"><div class="pp-book">
             <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
+                <span class="pp-no">No. {{ $books->firstItem() + $loop->index }}</span>
                 <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
                 @if($b->stock <= 0)<span class="pp-book-flag">Habis</span>@endif
             </a>
