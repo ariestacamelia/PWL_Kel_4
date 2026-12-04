@@ -26,7 +26,7 @@
                 <form method="POST" action="{{ route('admin.books.destroy', $b) }}" class="d-inline" onsubmit="return confirm('Hapus buku ini?')">@csrf @method('DELETE')
                     <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td>
         </tr>
-    @empty <tr><td colspan="8" class="text-center text-muted">Buku tidak ditemukan.</td></tr> @endforelse
+    @empty <tr><td colspan="8" class="text-center text-muted">Produk tidak ditemukan.</td></tr> @endforelse
     </tbody></table></div></div>
 <div class="mt-3">{{ $books->links() }}</div>
 @endsection
