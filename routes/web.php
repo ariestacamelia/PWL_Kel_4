@@ -27,14 +27,14 @@ Route::post('/payment/notification', [PaymentController::class, 'notification'])
 
 // ---------- Auth ----------
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+    Route::get('/Masuk', [AuthController::class, 'showMasuk'])->name('Masuk');
+    Route::post('/Masuk', [AuthController::class, 'Masuk']);
+    Route::get('/Daftar', [AuthController::class, 'showDaftar'])->name('Daftar');
+    Route::post('/Daftar', [AuthController::class, 'Daftar']);
 });
 
 Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/Keluar', [AuthController::class, 'Keluar'])->name('Keluar');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
