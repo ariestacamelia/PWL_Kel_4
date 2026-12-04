@@ -20,7 +20,7 @@
                     <div class="col-md-6 mb-3"><label class="form-label">Konfirmasi password</label>
                         <input type="password" name="password_confirmation" class="form-control" required></div>
                 </div>
-                <button class="btn btn-primary w-100">Daftar</button>
+                <button class="btn btn-primary w-100">Registrasi</button>
             </form>
         </div></div>
     </div>

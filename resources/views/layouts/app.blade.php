@@ -269,7 +269,7 @@
                     </li>
                 @else
                     <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
-                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{{ route('register') }}">Daftar</a></li>
+                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{{ route('register') }}">Registrasi</a></li>
                 @endauth
             </ul>
         </div>
@@ -297,7 +297,7 @@
                     <li><a href="{{ route('catalog.index') }}">Katalog Buku</a></li>
                     @guest
                         <li><a href="{{ route('login') }}">Login</a></li>
-                        <li><a href="{{ route('register') }}">Daftar</a></li>
+                        <li><a href="{{ route('register') }}">Registrasi</a></li>
                         <li><a href="#" data-chat-toggle>Hubungi Kami</a></li>
                     @else
                         <li><a href="{{ $u->isPembeli() ? route('pembeli.dashboard') : route('dashboard') }}">Dashboard</a></li>
