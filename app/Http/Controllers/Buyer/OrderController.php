@@ -36,7 +36,7 @@ class OrderController extends Controller
                 'customer_name' => $request->user()->name,
                 'payment_method' => 'midtrans',
                 'payment_status' => 'pending',
-                'order_status' => 'menunggu_pembayaran',
+                'order_status' => 'menunggu_persetujuan',
                 'pickup_method' => $data['pickup_method'],
                 'note' => $data['note'] ?? null,
             ]);

@@ -113,12 +113,55 @@ class PosController extends Controller
         return view('kasir.orders', compact('orders'));
     }
 
+    
     public function updateOrder(Request $request, Transaction $transaction)
     {
-        abort_unless($transaction->channel === 'online' && $transaction->payment_status === 'paid', 404);
-        $data = $request->validate(['order_status' => 'required|in:diproses,siap_diambil,sudah_diambil,selesai']);
+        // Pastikan transaksi merupakan pesanan online.
+        abort_unless($transaction->channel === 'online', 404);
+
+        // Proses persetujuan atau penolakan pesanan.
+        if ($request->has('action')) {
+            $data = $request->validate([
+                'action' => 'required|in:terima,tolak',
+            ]);
+
+            abort_unless(
+                $transaction->payment_status === 'pending'
+                && $transaction->order_status === 'menunggu_persetujuan',
+                403,
+                'Pesanan sudah diproses.'
+            );
+
+            if ($data['action'] === 'terima') {
+                $transaction->update([
+                    'order_status' => 'menunggu_pembayaran',
+                ]);
+
+                return back()->with(
+                    'success',
+                    'Pesanan berhasil disetujui. Pembeli sekarang dapat melakukan pembayaran.'
+                );
+            }
+
+            // Tolak pesanan dan kembalikan stok buku.
+            $transaction->markFailed('failed');
+
+            return back()->with(
+                'success',
+                'Pesanan ditolak dan stok buku telah dikembalikan.'
+            );
+        }
+
+        // Perubahan status pesanan setelah pembayaran lunas.
+        abort_unless($transaction->payment_status === 'paid', 404);
+
+        $data = $request->validate([
+            'order_status' => 'required|in:diproses,siap_diambil,sudah_diambil,selesai',
+        ]);
+
         $transaction->update($data);
 
         return back()->with('success', 'Status pesanan diperbarui.');
     }
+
 }

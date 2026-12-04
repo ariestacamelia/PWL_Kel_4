@@ -22,12 +22,13 @@ class Transaction extends Model
     }
 
     public const ORDER_STATUSES = [
-        'menunggu_pembayaran' => 'Menunggu pembayaran',
-        'diproses'            => 'Diproses',
-        'siap_diambil'        => 'Siap diambil',
-        'sudah_diambil'       => 'Sudah di-pick up',
-        'selesai'             => 'Selesai',
-        'dibatalkan'          => 'Dibatalkan',
+    'menunggu_persetujuan' => 'Menunggu persetujuan kasir',
+    'menunggu_pembayaran'  => 'Menunggu pembayaran',
+    'diproses'             => 'Diproses',
+    'siap_diambil'         => 'Siap diambil',
+    'sudah_diambil'        => 'Sudah di-pick up',
+    'selesai'              => 'Selesai',
+    'dibatalkan'           => 'Dibatalkan',
     ];
 
     public const PAYMENT_BADGES = [

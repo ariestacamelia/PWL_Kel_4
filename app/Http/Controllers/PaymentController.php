@@ -17,9 +17,36 @@ class PaymentController extends Controller
         abort_unless($u->isStaff() || $trx->user_id === $u->id, 403);
     }
 
+    
     public function show(Request $request, Transaction $transaction)
     {
         $this->authorizeTrx($request, $transaction);
+
+        // Pesanan online harus disetujui kasir sebelum pembayaran.
+        if (
+            $transaction->channel === 'online'
+            && $transaction->order_status === 'menunggu_persetujuan'
+        ) {
+            return redirect()
+                ->route('orders.history')
+                ->with('error', 'Pesanan kamu masih menunggu persetujuan kasir.');
+        }
+
+        // Pesanan online yang belum disetujui tidak boleh dibayar.
+        if (
+            $transaction->channel === 'online'
+            && ! in_array($transaction->order_status, [
+                'menunggu_pembayaran',
+                'diproses',
+                'siap_diambil',
+                'sudah_diambil',
+                'selesai',
+            ], true)
+        ) {
+            return redirect()
+                ->route('orders.history')
+                ->with('error', 'Pesanan ini belum dapat dibayar.');
+        }
 
         if ($transaction->payment_status !== 'pending') {
             return redirect()->route('nota.show', $transaction);
@@ -30,9 +57,13 @@ class PaymentController extends Controller
 
         if ($isConfigured) {
             try {
-                $token = $this->midtrans->snapToken($transaction->load('items', 'buyer'));
+                $token = $this->midtrans->snapToken(
+                    $transaction->load('items', 'buyer')
+                );
             } catch (RuntimeException $e) {
-                return redirect()->route('nota.show', $transaction)->with('error', $e->getMessage());
+                return redirect()
+                    ->route('nota.show', $transaction)
+                    ->with('error', $e->getMessage());
             }
         }
 
@@ -42,6 +73,7 @@ class PaymentController extends Controller
             'isConfigured' => $isConfigured,
         ]);
     }
+
 
     /** Dipanggil setelah Snap selesai (dan sebagai fallback webhook saat development lokal). */
     public function check(Request $request, Transaction $transaction)
