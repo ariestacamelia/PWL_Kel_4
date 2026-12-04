@@ -1,11 +1,11 @@
 @extends('layouts.app')
-@section('title', 'Registrasi Pembeli')
+@section('title', 'Daftar')
 @section('content')
 <div class="row justify-content-center pp-auth">
     <div class="col-md-6">
         <div class="card"><div class="card-body p-4">
-            <h4 class="mb-3 text-center"><i class="bi bi-person-plus"></i> Registrasi Pembeli</h4>
-            <form method="POST" action="{{ route('register') }}">@csrf
+            <h4 class="mb-3 text-center"><i class="bi bi-person-plus"></i> Daftar</h4>
+            <form method="POST" action="{{ route('Daftar') }}">@csrf
                 <div class="mb-3"><label class="form-label">Nama lengkap</label>
                     <input name="name" value="{{ old('name') }}" class="form-control" required></div>
                 <div class="mb-3"><label class="form-label">Email</label>
@@ -20,7 +20,7 @@
                     <div class="col-md-6 mb-3"><label class="form-label">Konfirmasi password</label>
                         <input type="password" name="password_confirmation" class="form-control" required></div>
                 </div>
-                <button class="btn btn-primary w-100">Registrasi</button>
+                <button class="btn btn-primary w-100">Daftar</button>
             </form>
         </div></div>
     </div>

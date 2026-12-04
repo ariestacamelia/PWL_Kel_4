@@ -15,9 +15,14 @@
                 @if($o->payment_status === 'paid')
                 <form method="POST" action="{{ route('kasir.orders.update', $o) }}" class="d-flex gap-1">@csrf @method('PATCH')
                     <select name="order_status" class="form-select form-select-sm">
-                        @foreach(['diproses' => 'Diproses', 'siap_diambil' => 'Siap diambil', 'selesai' => 'Selesai'] as $k => $v)
+                        @foreach(['diproses' => 'Diproses', 'siap_diambil' => 'Siap diambil', 'sudah_diambil' => 'Sudah di-pick up', 'selesai' => 'Selesai'] as $k => $v)
                             <option value="{{ $k }}" @selected($o->order_status === $k)>{{ $v }}</option>@endforeach
                     </select><button class="btn btn-sm btn-primary">OK</button></form>
+                @if($o->order_status !== 'sudah_diambil')
+                <form method="POST" action="{{ route('kasir.orders.update', $o) }}" class="mt-1" onsubmit="return confirm('Tandai pesanan {{ $o->invoice_no }} sudah diambil (pick up) oleh pembeli?')">@csrf @method('PATCH')
+                    <input type="hidden" name="order_status" value="sudah_diambil">
+                    <button class="btn btn-sm btn-success w-100"><i class="bi bi-bag-check"></i> Sudah di-pick up</button></form>
+                @else <div class="small text-success mt-1"><i class="bi bi-check-circle"></i> Diambil {{ $o->updated_at->format('d/m/Y H:i') }}</div> @endif
                 @else <span class="text-muted small">{{ \App\Models\Transaction::ORDER_STATUSES[$o->order_status] ?? $o->order_status }}</span> @endif
             </td>
         </tr>

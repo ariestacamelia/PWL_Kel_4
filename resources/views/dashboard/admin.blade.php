@@ -32,8 +32,12 @@
         </ul>
     </div></div></div>
     <div class="col-12"><div class="card"><div class="card-body">
-        <h6>Transaksi Terbaru</h6>
+        <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <h6 class="mb-0">Transaksi Terbaru</h6>
+            <form class="d-flex gap-2" method="GET"><input type="date" name="date" value="{{ request('date') }}" class="form-control form-control-sm"><button class="btn btn-sm btn-outline-primary">Filter</button>@if(request('date'))<a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-light">Reset</a>@endif</form>
+        </div>
         @include('partials.trx-table', ['rows' => $latest])
+        @if(method_exists($latest, 'links'))<div class="mt-3">{{ $latest->links() }}</div>@endif
     </div></div></div>
 </div>
 @endsection

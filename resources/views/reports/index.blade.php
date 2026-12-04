@@ -31,13 +31,13 @@
 <div class="card"><div class="card-body">
     <h6>Daftar Transaksi ({{ $from->format('d/m/Y') }} – {{ $to->format('d/m/Y') }})</h6>
     <div class="table-responsive"><table class="table table-sm table-hover align-middle">
-        <thead><tr><th>Invoice</th><th>Tanggal</th><th>Channel</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status Bayar</th><th class="text-end">Total</th></tr></thead><tbody>
+        <thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status Bayar</th><th class="text-end">Total</th></tr></thead><tbody>
         @forelse($transactions as $t)
-            <tr><td><a href="{{ route('nota.show', $t) }}">{{ $t->invoice_no }}</a></td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td><td>{{ ucfirst($t->channel) }}</td>
+            <tr><td><a href="{{ route('nota.show', $t) }}">{{ $t->invoice_no }}</a></td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td>
                 <td>{{ $t->buyer->name ?? $t->customer_name ?? '-' }}</td><td>{{ $t->cashier->name ?? '-' }}</td>
                 <td>{{ $t->payment_method === 'cash' ? 'Tunai' : 'Transfer' }}</td>
                 <td>@include('partials.status-badge', ['trx' => $t])</td><td class="text-end">@rp($t->total)</td></tr>
-        @empty <tr><td colspan="8" class="text-center text-muted">Tidak ada data pada rentang ini.</td></tr> @endforelse
+        @empty <tr><td colspan="7" class="text-center text-muted">Tidak ada data pada rentang ini.</td></tr> @endforelse
         </tbody></table></div>
     {{ $transactions->links() }}
 </div></div>

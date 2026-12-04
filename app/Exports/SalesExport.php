@@ -14,7 +14,7 @@ class SalesExport implements FromCollection, WithHeadings, ShouldAutoSize
 
     public function headings(): array
     {
-        return ['No. Invoice', 'Tanggal', 'Channel', 'Pelanggan', 'Kasir', 'Metode', 'Status Bayar', 'Status Pesanan', 'Total'];
+        return ['No. Invoice', 'Tanggal', 'Pelanggan', 'Kasir', 'Metode', 'Status Bayar', 'Status Pesanan', 'Total'];
     }
 
     public function collection(): Enumerable
@@ -22,7 +22,6 @@ class SalesExport implements FromCollection, WithHeadings, ShouldAutoSize
         return $this->rows->map(fn ($t) => [
             $t->invoice_no,
             $t->created_at->format('d/m/Y H:i'),
-            ucfirst($t->channel),
             $t->buyer->name ?? $t->customer_name ?? '-',
             $t->cashier->name ?? '-',
             $t->payment_method === 'cash' ? 'Tunai' : 'Transfer',

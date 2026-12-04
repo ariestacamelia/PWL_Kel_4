@@ -25,6 +25,7 @@ class Transaction extends Model
         'menunggu_pembayaran' => 'Menunggu pembayaran',
         'diproses'            => 'Diproses',
         'siap_diambil'        => 'Siap diambil',
+        'sudah_diambil'       => 'Sudah di-pick up',
         'selesai'             => 'Selesai',
         'dibatalkan'          => 'Dibatalkan',
     ];

@@ -18,7 +18,7 @@ class DashboardController extends Controller
         });
     }
 
-    public function admin()
+    public function admin(Request $request)
     {
         $chart = Transaction::salesSeries(now()->subDays(13)->startOfDay(), now()->endOfDay());
 
@@ -29,7 +29,9 @@ class DashboardController extends Controller
             'totalTransactions' => Transaction::paid()->count(),
             'revenue' => Transaction::paid()->sum('total'),
             'lowStock' => Book::where('stock', '<=', Book::LOW_STOCK)->orderBy('stock')->limit(8)->get(),
-            'latest' => Transaction::latest()->limit(8)->get(),
+            'latest' => $request->filled('date')
+                ? Transaction::whereDate('created_at', $request->date)->latest()->paginate(15)->withQueryString()
+                : Transaction::latest()->limit(8)->get(),
             'chart' => $chart,
         ]);
     }

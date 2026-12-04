@@ -185,6 +185,7 @@
         .pp-banner-empty strong { font-family:var(--pp-serif); font-size:1.5rem; color:#fff; display:block; }
         .pp-banner-empty small { color:var(--pp-gold); letter-spacing:.08em; }
 
+        .pp-no { position:absolute; top:.5rem; right:.5rem; background:var(--pp-forest); color:#fff; font-weight:700; font-size:.72rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
         .pp-rank { position:absolute; top:.5rem; left:.5rem; background:var(--pp-gold-d); color:#fff; font-weight:700; font-size:.75rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
 
         .pp-chat { position:fixed; right:1.1rem; bottom:1.1rem; z-index:1040; display:flex; flex-direction:column; align-items:flex-end; gap:.7rem; }
@@ -241,7 +242,6 @@
                 @if($u?->isPembeli())
                     <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('pembeli.dashboard') }}">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('orders.history') }}">Riwayat Pembelian</a></li>
                 @endif
                 @guest
                     <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>
@@ -261,15 +261,15 @@
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profil Saya</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <form method="POST" action="{{ route('logout') }}">@csrf
-                                    <button class="dropdown-item text-danger">Logout</button>
+                                <form method="POST" action="{{ route('Keluar') }}">@csrf
+                                    <button class="dropdown-item text-danger">Keluar</button>
                                 </form>
                             </li>
                         </ul>
                     </li>
                 @else
-                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
-                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{{ route('register') }}">Registrasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('Masuk') }}">Masuk</a></li>
+                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{{ route('Daftar') }}">Daftar</a></li>
                 @endauth
             </ul>
         </div>
@@ -296,8 +296,8 @@
                 <ul>
                     <li><a href="{{ route('catalog.index') }}">Katalog Buku</a></li>
                     @guest
-                        <li><a href="{{ route('login') }}">Login</a></li>
-                        <li><a href="{{ route('register') }}">Registrasi</a></li>
+                        <li><a href="{{ route('Masuk') }}">Masuk</a></li>
+                        <li><a href="{{ route('Daftar') }}">Daftar</a></li>
                         <li><a href="#" data-chat-toggle>Hubungi Kami</a></li>
                     @else
                         <li><a href="{{ $u->isPembeli() ? route('pembeli.dashboard') : route('dashboard') }}">Dashboard</a></li>
