@@ -233,7 +233,9 @@
                 @endif
                 @if($u?->isStaff())
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.pos') }}">Transaksi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.history') }}">Riwayat</a></li>
+                    @if($u->isKasir())
+                        <li class="nav-item"><a class="nav-link" href="{{ route('kasir.history') }}">Riwayat</a></li>
+                    @endif
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.orders') }}">Pesanan Online</a></li>
                     @if($u->isKasir())
                         <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
