@@ -222,7 +222,7 @@
             <ul class="navbar-nav pp-nav-center mt-3 mt-lg-0">
                 @if($u?->isAdmin())
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.books.index') }}">Buku</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.books.index') }}">Produk</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.categories.index') }}">Kategori</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}">User</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.index') }}">Laporan</a></li>
