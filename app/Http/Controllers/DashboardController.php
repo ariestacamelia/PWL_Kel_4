@@ -45,7 +45,9 @@ class DashboardController extends Controller
             'todayCount' => (clone $today)->count(),
             'todayRevenue' => (clone $today)->sum('total'),
             'pendingOrders' => Transaction::paid()->where('channel', 'online')->whereIn('order_status', ['diproses', 'siap_diambil'])->count(),
-            'latest' => Transaction::where('cashier_id', $me)->latest()->limit(8)->get(),
+            'latest' => $request->filled('date')
+                ? Transaction::where('cashier_id', $me)->whereDate('created_at', $request->date)->latest()->paginate(15)->withQueryString()
+                : Transaction::where('cashier_id', $me)->latest()->limit(8)->get(),
         ]);
     }
 
