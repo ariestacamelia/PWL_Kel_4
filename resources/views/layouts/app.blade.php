@@ -55,6 +55,7 @@
         .pp-nav .nav-link:hover::after { transform:scaleX(1); }
         .pp-nav .dropdown-toggle::after { display:none; }
         .pp-nav .navbar-toggler { border:1px solid var(--pp-line); padding:.35rem .6rem; }
+        @media (min-width:992px) { .pp-nav .container { position:relative; } .pp-nav .pp-nav-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0 !important; } .pp-nav .navbar-collapse { justify-content:flex-end; } }
         .pp-nav .navbar-toggler:focus { box-shadow:0 0 0 .2rem rgba(31,58,44,.15); }
         .pp-nav .badge.bg-warning { background:var(--pp-forest) !important; color:#fff !important; border-radius:999px; font-size:.68rem; }
         .pp-nav .badge.bg-light { background:var(--pp-sand) !important; color:var(--pp-forest) !important; border-radius:999px; font-weight:600; }
@@ -210,11 +211,6 @@
 </head>
 <body>
 @php($u = auth()->user())
-<div class="pp-topbar d-print-none">
-    <div class="container">
-        <span><i class="bi bi-bag-check"></i>Pesan online, ambil langsung di toko</span>
-    </div>
-</div>
 <nav class="navbar navbar-expand-lg navbar-light pp-nav">
     <div class="container">
         <a class="navbar-brand pp-brand m-0" href="{{ route('catalog.index') }}">
@@ -223,7 +219,7 @@
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="nav">
-            <ul class="navbar-nav mx-lg-auto mt-3 mt-lg-0">
+            <ul class="navbar-nav pp-nav-center mt-3 mt-lg-0">
                 @if($u?->isAdmin())
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.books.index') }}">Buku</a></li>
