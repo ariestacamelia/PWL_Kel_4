@@ -14,5 +14,5 @@
         @foreach($unpaid as $t)<a class="alert-link ms-2" href="{{ route('payment.show', $t) }}">{{ $t->invoice_no }}</a>@endforeach
     </div>
 @endif
-<div class="card"><div class="card-body"><h6>Pesanan Terakhir</h6>@include('partials.trx-table', ['rows' => $latest])</div></div>
+<div class="card"><div class="card-body"><h6>Riwayat Pesanan</h6>@include('partials.trx-table', ['rows' => $latest])</div></div>
 @endsection
