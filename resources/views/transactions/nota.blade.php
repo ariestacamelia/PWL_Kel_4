@@ -11,7 +11,6 @@
         <tr><td class="text-muted">Tanggal</td><td>{{ $trx->created_at->format('d/m/Y H:i') }}</td></tr>
         <tr><td class="text-muted">Pelanggan</td><td>{{ $trx->buyer->name ?? $trx->customer_name ?? 'Umum' }}</td></tr>
         @if($trx->cashier)<tr><td class="text-muted">Kasir</td><td>{{ $trx->cashier->name }}</td></tr>@endif
-        <tr><td class="text-muted">Channel</td><td>{{ ucfirst($trx->channel) }}@if($trx->pickup_method) (ambil sendiri)@endif</td></tr>
     </table>
     <table class="table table-sm">
         <thead><tr><th>Buku</th><th class="text-end">Harga</th><th class="text-center">Qty</th><th class="text-end">Subtotal</th></tr></thead><tbody>
@@ -37,7 +36,7 @@
 <div class="d-flex gap-2 mt-3 d-print-none">
     <button onclick="window.print()" class="btn btn-primary"><i class="bi bi-printer"></i> Cetak Nota</button>
     @if($trx->payment_status === 'pending')<a href="{{ route('payment.show', $trx) }}" class="btn btn-warning">Lanjutkan Pembayaran</a>@endif
-    <a href="{{ auth()->user()->isPembeli() ? route('orders.history') : route('kasir.pos') }}" class="btn btn-light">Kembali</a>
+    <a href="{{ auth()->user()->isPembeli() ? route('pembeli.dashboard') : route('kasir.pos') }}" class="btn btn-light">Kembali</a>
 </div>
 </div></div>
 @endsection

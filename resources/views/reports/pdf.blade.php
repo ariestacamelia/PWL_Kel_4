@@ -9,10 +9,10 @@
 <div>Periode: {{ $from->format('d/m/Y') }} s/d {{ $to->format('d/m/Y') }} ({{ $mode === 'monthly' ? 'Bulanan' : 'Harian' }})</div>
 <div>Total pendapatan (lunas): <strong>Rp {{ number_format($revenue, 0, ',', '.') }}</strong></div>
 <table>
-    <thead><tr><th>No</th><th>Invoice</th><th>Tanggal</th><th>Channel</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status</th><th>Total</th></tr></thead>
+    <thead><tr><th>No</th><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status</th><th>Total</th></tr></thead>
     <tbody>
     @foreach($rows as $i => $t)
-        <tr><td>{{ $i + 1 }}</td><td>{{ $t->invoice_no }}</td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td><td>{{ ucfirst($t->channel) }}</td>
+        <tr><td>{{ $i + 1 }}</td><td>{{ $t->invoice_no }}</td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td>
             <td>{{ $t->buyer->name ?? $t->customer_name ?? '-' }}</td><td>{{ $t->cashier->name ?? '-' }}</td>
             <td>{{ $t->payment_method === 'cash' ? 'Tunai' : 'Transfer' }}</td><td>{{ strtoupper($t->payment_status) }}</td>
             <td class="r">Rp {{ number_format($t->total, 0, ',', '.') }}</td></tr>
