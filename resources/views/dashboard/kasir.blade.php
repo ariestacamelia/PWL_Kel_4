@@ -11,5 +11,16 @@
     <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Pesanan online perlu diproses</div>
         <div class="fs-3 fw-bold">{{ $pendingOrders }} <a class="fs-6" href="{{ route('kasir.orders') }}">lihat</a></div></div></div></div>
 </div>
-<div class="card"><div class="card-body"><h6>Transaksi Terakhir Saya</h6>@include('partials.trx-table', ['rows' => $latest])</div></div>
+<div class="card"><div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+        <h6 class="mb-0">Transaksi Terakhir Saya</h6>
+        <form class="d-flex gap-2" method="GET">
+            <input type="date" name="date" value="{{ request('date') }}" class="form-control form-control-sm">
+            <button class="btn btn-sm btn-outline-primary">Filter</button>
+            @if(request('date'))<a href="{{ route('kasir.dashboard') }}" class="btn btn-sm btn-light">Reset</a>@endif
+        </form>
+    </div>
+    @include('partials.trx-table', ['rows' => $latest])
+    @if(method_exists($latest, 'links'))<div class="mt-3">{{ $latest->links() }}</div>@endif
+</div></div>
 @endsection
