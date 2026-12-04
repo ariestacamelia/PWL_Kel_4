@@ -32,7 +32,7 @@ class AuthController extends Controller
         return redirect()->route('Masuk')->with('success', 'Anda berhasil Keluar.');
     }
 
-    public function showRegister() { return view('auth.register'); }
+    public function showDaftarr() { return view('auth.register'); }
 
     public function register(Request $request)
     {

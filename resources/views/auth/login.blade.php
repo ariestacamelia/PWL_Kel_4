@@ -14,7 +14,7 @@
                     <label for="remember" class="form-check-label">Ingat saya</label></div>
                 <button class="btn btn-primary w-100">Masuk</button>
             </form>
-            <p class="text-center mt-3 mb-0 small">Pembeli baru? <a href="{{ route('register') }}">Daftar di sini</a></p>
+            <p class="text-center mt-3 mb-0 small">Pembeli baru? <a href="{{ route('Daftar') }}">Daftar di sini</a></p>
         </div></div>
     </div>
 </div>
