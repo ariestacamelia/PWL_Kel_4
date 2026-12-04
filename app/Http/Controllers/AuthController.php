@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function showMasuk() { return view('auth.Masuk'); }
+    public function showMasuk() { return view('auth.login'); }
 
     public function Masuk(Request $request)
     {
