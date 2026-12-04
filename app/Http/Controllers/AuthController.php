@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function showLogin() { return view('auth.login'); }
+    public function showMasuk() { return view('auth.Masuk'); }
 
-    public function login(Request $request)
+    public function Masuk(Request $request)
     {
         $cred = $request->validate(['email' => 'required|email', 'password' => 'required']);
 
@@ -23,13 +23,13 @@ class AuthController extends Controller
         return back()->withErrors(['email' => 'Email/password salah atau akun dinonaktifkan.'])->onlyInput('email');
     }
 
-    public function logout(Request $request)
+    public function Keluar(Request $request)
     {
-        Auth::logout();
+        Auth::Keluar();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'Anda berhasil logout.');
+        return redirect()->route('Masuk')->with('success', 'Anda berhasil Keluar.');
     }
 
     public function showRegister() { return view('auth.register'); }
@@ -44,8 +44,8 @@ class AuthController extends Controller
         ]);
 
         $user = User::create($data + ['role' => 'pembeli']);
-        Auth::login($user);
+        Auth::Masuk($user);
 
-        return redirect()->route('catalog.index')->with('success', 'Registrasi berhasil, selamat datang!');
+        return redirect()->route('catalog.index')->with('success', 'Daftar berhasil, selamat datang!');
     }
 }
