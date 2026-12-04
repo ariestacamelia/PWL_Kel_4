@@ -15,6 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
+
+        // Tamu yang mengakses halaman ber-middleware 'auth' diarahkan ke halaman Masuk
+        $middleware->redirectGuestsTo(fn (Request $request) => route('Masuk'));
+
+        // User yang sudah login tapi membuka /Masuk atau /Daftar diarahkan ke katalog
+        $middleware->redirectUsersTo(fn (Request $request) => route('catalog.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
