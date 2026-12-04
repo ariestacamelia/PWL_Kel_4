@@ -268,8 +268,8 @@
                         </ul>
                     </li>
                 @else
-                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login</a></li>
-                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{{ route('register') }}">Daftar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('Masuk') }}">Masuk</a></li>
+                    <li class="nav-item"><a class="btn btn-warning btn-sm ms-lg-2 mt-2 mt-lg-0" href="{{ route('Daftar') }}">Daftar</a></li>
                 @endauth
             </ul>
         </div>
