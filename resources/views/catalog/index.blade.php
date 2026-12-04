@@ -9,8 +9,8 @@
             <h1>Buku untuk setiap pikiran &amp; momen.</h1>
             <p class="lead mb-4">Bacaan favoritmu berikutnya hanya berjarak satu halaman. Jelajahi koleksi pilihan kami dan pesan dengan mudah.</p>
             <div class="d-flex flex-wrap gap-2">
-                <a href="koleksi" class="btn btn-pp-dark btn-pp-pill">Lihat Koleksi <i class="bi bi-arrow-right ms-1"></i></a>
-                @if($bestSellers->isNotEmpty())<a href="terlaris" class="btn btn-pp-ghost btn-pp-pill">Buku Terlaris</a>@endif
+                <a href="#koleksi" class="btn btn-pp-dark btn-pp-pill">Lihat Koleksi <i class="bi bi-arrow-right ms-1"></i></a>
+                @if($bestSellers->isNotEmpty())<a href="#terlaris" class="btn btn-pp-ghost btn-pp-pill">Buku Terlaris</a>@endif
             </div>
             @if($totalBooks > 0)<div class="mt-4 small text-muted"><i class="bi bi-stars" style="color:var(--pp-gold-d)"></i> {{ $totalBooks }} judul buku tersedia</div>@endif
         </div>
@@ -88,4 +88,21 @@
     </div>
     <div class="mt-4">{{ $books->links() }}</div>
 </section>
+
+@push('scripts')
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            var target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+</script>
+@endpush
 @endsection
