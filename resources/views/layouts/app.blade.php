@@ -210,11 +210,6 @@
 </head>
 <body>
 @php($u = auth()->user())
-<div class="pp-topbar d-print-none">
-    <div class="container">
-        <span><i class="bi bi-bag-check"></i>Pesan online, ambil langsung di toko</span>
-    </div>
-</div>
 <nav class="navbar navbar-expand-lg navbar-light pp-nav">
     <div class="container">
         <a class="navbar-brand pp-brand m-0" href="{{ route('catalog.index') }}">
