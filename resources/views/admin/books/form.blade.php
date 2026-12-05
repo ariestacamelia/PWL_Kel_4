@@ -2,11 +2,11 @@
 @section('title', $book->exists ? 'Edit Buku' : 'Tambah Buku')
 @section('content')
 <div class="card"><div class="card-body p-4">
-    <h4 class="mb-3">{{ $book->exists ? 'Edit' : 'Tambah' }} Buku</h4>
+    <h4 class="mb-3">{{ $book->exists ? 'Edit' : 'Tambah' }} Produk</h4>
     <form method="POST" enctype="multipart/form-data" action="{{ $book->exists ? route('admin.books.update', $book) : route('admin.books.store') }}">
         @csrf @if($book->exists) @method('PUT') @endif
         <div class="row">
-            <div class="col-md-3 mb-3"><label class="form-label">Kode buku</label><input id="code" value="{{ $book->code }}" class="form-control bg-light" readonly placeholder="Pilih kategori dulu">
+            <div class="col-md-3 mb-3"><label class="form-label">Kode produk</label><input id="code" value="{{ $book->code }}" class="form-control bg-light" readonly placeholder="Pilih kategori dulu">
                 <div class="form-text">Otomatis sesuai kategori.</div></div>
             <div class="col-md-9 mb-3"><label class="form-label">Judul</label><input name="title" value="{{ old('title', $book->title) }}" class="form-control" required></div>
             <div class="col-md-4 mb-3"><label class="form-label">Penulis</label><input name="author" value="{{ old('author', $book->author) }}" class="form-control" required></div>
