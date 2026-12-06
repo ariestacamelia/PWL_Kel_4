@@ -6,6 +6,7 @@ use App\Models\Book;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Saat online (production) paksa semua URL memakai HTTPS agar tidak diblokir browser HP sebagai mixed content.
+        if (app()->environment('production')) {
+            URL::forceScheme('https');
+        }
+
         // Jumlah "interaksi yang belum selesai" untuk titik merah di navbar, sesuai role.
         View::composer('layouts.app', function ($view) {
             $u = Auth::user();

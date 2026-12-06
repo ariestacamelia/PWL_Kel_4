@@ -1,6 +1,16 @@
 @extends('layouts.app')
 @section('title', 'Katalog Buku')
 @section('content')
+@php
+    $cfgStore = config('store');
+    $nowStore = now($cfgStore['timezone']);
+    $storeOpen = false;
+    foreach ($cfgStore['hours'] as $h) {
+        if ($h['open'] && in_array($nowStore->dayOfWeek, $h['days'], true) && $nowStore->format('H:i') >= $h['open'] && $nowStore->format('H:i') < $h['close']) { $storeOpen = true; }
+    }
+    $bestIds = $bestSellers->pluck('id')->all();
+    $newIds = $heroBooks->pluck('id')->all();
+@endphp
 <section class="pp-hero">
     <div class="pp-hero-deco"></div>
     <span class="pp-float-ico i1" aria-hidden="true"><i class="bi bi-stars"></i></span>
@@ -20,6 +30,7 @@
                 <div class="pp-hero-seal"><div>Koleksi<br>Pilihan<small>Toko Buku</small></div></div>
             </div>
             @if($totalBooks > 0)<div class="mt-4 small text-muted"><i class="bi bi-stars" style="color:var(--pp-gold-d)"></i> <span class="pp-count" data-to="{{ $totalBooks }}">{{ $totalBooks }}</span> judul buku tersedia</div>@endif
+            <div class="pp-open-pill {{ $storeOpen ? 'on' : '' }} mt-3"><span class="pp-open-dot"></span>{{ $storeOpen ? 'Toko sedang buka' : 'Toko sedang tutup' }}<small>{{ $storeOpen ? 'Senin - Sabtu, 08.00 - 17.00 WIB' : 'Pesan online tetap bisa, ambil saat buka' }}</small></div>
         </div>
         <div class="col-md-6">
             <div class="pp-hero-stack">
@@ -70,11 +81,29 @@
                 <div class="pp-book-price">@rp($b->sell_price)</div>
                 <small class="text-muted">Terjual {{ $b->sold }}</small>
             </div>
+            @include('partials.quick-add', ['book' => $b])
         </div></div>
         @endforeach
     </div>
 </section>
 @endif
+
+<section id="recentSection" class="mt-5" hidden>
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+        <div><div class="pp-eyebrow">Lanjutkan</div><h2 class="pp-section-title mb-0">Terakhir Kamu Lihat</h2></div>
+        <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none" id="recentClear"><i class="bi bi-x-circle"></i> Hapus riwayat</button>
+    </div>
+    <div class="pp-recent" id="recentList"></div>
+</section>
+
+<section class="pp-steps mt-5">
+    <div class="text-center mb-4"><div class="pp-eyebrow">Mudah &amp; Aman</div><h2 class="pp-section-title d-inline-block">Cara Belanja</h2></div>
+    <div class="row g-3 g-lg-4 pp-steps-row">
+        <div class="col-md-4"><div class="pp-step"><span class="pp-step-no">1</span><span class="pp-step-ico"><i class="bi bi-search-heart"></i></span><h3>Pilih Buku</h3><p>Cari judul, penulis, atau kode, lalu masukkan buku favoritmu ke keranjang.</p></div></div>
+        <div class="col-md-4"><div class="pp-step"><span class="pp-step-no">2</span><span class="pp-step-ico"><i class="bi bi-credit-card-2-front"></i></span><h3>Bayar Online</h3><p>Selesaikan pesanan dan pembayaran dari rumah, kapan saja kamu mau.</p></div></div>
+        <div class="col-md-4"><div class="pp-step"><span class="pp-step-no">3</span><span class="pp-step-ico"><i class="bi bi-shop"></i></span><h3>Ambil di Toko</h3><p>Datang ke toko, tunjukkan nota pesananmu, dan bawa pulang bukunya.</p></div></div>
+    </div>
+</section>
 
 <section class="pp-quote mt-5" aria-label="Kutipan">
     <i class="bi bi-quote pp-quote-mark" aria-hidden="true"></i>
@@ -119,6 +148,10 @@
                     <span class="pp-no">No. {{ $books->firstItem() + $loop->index }}</span>
                     <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
                     @if($b->stock <= 0)<span class="pp-book-flag">Habis</span>@endif
+                    <span class="pp-tags">
+                        @if(in_array($b->id, $bestIds))<span class="pp-tag pp-tag-hot"><i class="bi bi-fire"></i> Terlaris</span>@endif
+                        @if(in_array($b->id, $newIds))<span class="pp-tag pp-tag-new"><i class="bi bi-stars"></i> Baru</span>@endif
+                    </span>
                 </a>
                 @include('partials.wishlist-star', ['book' => $b])
             </div>
@@ -129,6 +162,7 @@
                 <div class="pp-book-price">@rp($b->sell_price)</div>
                 <small class="pp-stock {{ $b->stock <= 0 ? 'text-danger' : ($b->stock <= 5 ? 'pp-stock-low' : 'text-success') }}">{{ $b->stock > 0 ? ($b->stock <= 5 ? 'Tinggal '.$b->stock : 'Stok: '.$b->stock) : 'Stok habis' }}</small>
             </div>
+            @include('partials.quick-add', ['book' => $b])
         </div></div>
         @empty
             @if($isSearching)<div class="col-12"><div class="alert alert-info">Buku tidak ditemukan.</div></div>@endif
@@ -167,6 +201,37 @@
         stage.parentElement.addEventListener('mouseleave', restart);
         text.textContent = data[0][0]; src.textContent = data[0][1]; paint(); restart();
     })();
+
+    // Daftar buku yang terakhir dilihat (disimpan di browser pengunjung)
+    (function () {
+        var sec = document.getElementById('recentSection'), list = document.getElementById('recentList'), clr = document.getElementById('recentClear');
+        if (!sec) return;
+        var items = [];
+        try { items = JSON.parse(localStorage.getItem('pp_recent') || '[]'); } catch (e) {}
+        if (!Array.isArray(items)) items = [];
+        function okUrl(u) { try { var p = new URL(u, location.href); return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : null; } catch (e) { return null; } }
+        items = items.filter(function (x) { return x && x.title && okUrl(x.url) && okUrl(x.cover); }).slice(0, 8);
+        if (!items.length) return;
+        items.forEach(function (x) {
+            var a = document.createElement('a'); a.className = 'pp-recent-item'; a.href = okUrl(x.url);
+            var img = document.createElement('img'); img.src = okUrl(x.cover); img.alt = ''; img.loading = 'lazy';
+            var box = document.createElement('div');
+            var ti = document.createElement('span'); ti.className = 'pp-recent-title'; ti.textContent = x.title;
+            var pr = document.createElement('span'); pr.className = 'pp-recent-price'; pr.textContent = 'Rp ' + Number(x.price || 0).toLocaleString('id-ID');
+            box.appendChild(ti); box.appendChild(pr); a.appendChild(img); a.appendChild(box); list.appendChild(a);
+        });
+        sec.hidden = false;
+        clr.addEventListener('click', function () { try { localStorage.removeItem('pp_recent'); } catch (e) {} sec.hidden = true; });
+    })();
+
+    // Tombol keranjang cepat: beri umpan balik saat diklik
+    document.addEventListener('submit', function (e) {
+        var b = e.target.querySelector && e.target.querySelector('.pp-quick-btn');
+        if (!b || b.dataset.busy) return;
+        b.dataset.busy = '1';
+        b.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> <span>Menambah...</span>';
+        b.classList.add('is-busy');
+    });
 
     // Cahaya mengikuti kursor di hero
     (function () {

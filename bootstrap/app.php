@@ -15,6 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
+
+        // Di belakang proxy/CDN (Cloudflare, Nginx, panel hosting): percayai header X-Forwarded-* agar URL & HTTPS terdeteksi benar.
+        $middleware->trustProxies(at: '*');
+
+        // Webhook Midtrans dikirim dari server Midtrans, jadi tidak membawa token CSRF.
+        $middleware->validateCsrfTokens(except: ['payment/notification']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

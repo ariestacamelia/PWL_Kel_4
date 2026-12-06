@@ -12,7 +12,7 @@
             <tr><td class="text-muted">Penerbit</td><td>{{ $book->publisher ?? '-' }}</td></tr>
             <tr><td class="text-muted">Tahun terbit</td><td>{{ $book->year ?? '-' }}</td></tr>
             <tr><td class="text-muted">Kode</td><td>{{ $book->code }}</td></tr>
-            <tr><td class="text-muted">Stok</td><td>{{ $book->stock }}</td></tr>
+            <tr><td class="text-muted">Stok</td><td>{{ $book->stock }}@if($book->stock > 0 && $book->stock <= 5) <span class="pp-stock pp-stock-low ms-2">Tinggal sedikit</span>@endif</td></tr>
         </table>
         <p style="color:#5d5548;line-height:1.75;max-width:42rem">{{ $book->description }}</p>
         <div class="pp-detail-price mb-3">@rp($book->sell_price)</div>
@@ -21,6 +21,11 @@
             <form method="POST" action="{{ route('cart.add', $book) }}" class="d-flex gap-2" style="max-width:300px">@csrf
                 <input type="number" name="qty" value="1" min="1" max="{{ $book->stock }}" class="form-control" style="max-width:90px">
                 <button class="btn btn-primary text-nowrap flex-grow-1"><i class="bi bi-cart-plus"></i> Keranjang</button></form>
+            <div class="pp-trust mt-3">
+                <span><i class="bi bi-shop"></i> Ambil di toko</span>
+                <span><i class="bi bi-shield-check"></i> Pembayaran aman</span>
+                <span><i class="bi bi-box-seam"></i> Stok selalu diperbarui</span>
+            </div>
             @endif
         @else <span class="badge bg-danger fs-6">Stok habis</span> @endif
     </div>
@@ -33,8 +38,23 @@
     <div class="col"><div class="pp-book">
         <a href="{{ route('catalog.show', $r) }}" class="pp-book-cover"><img src="{{ $r->cover_url }}" class="book-cover" alt=""></a>
         <a href="{{ route('catalog.show', $r) }}" class="pp-book-title mt-3">{{ $r->title }}</a>
+        <div class="pp-book-price mt-auto pt-2">@rp($r->sell_price)</div>
     </div></div>
     @endforeach
 </div>
 @endif
+@push('scripts')
+<script>
+(function () {
+    try {
+        var cur = { id: {{ $book->id }}, title: @json($book->title), url: @json(route('catalog.show', $book)), cover: @json($book->cover_url), price: {{ (int) $book->sell_price }} };
+        var arr = JSON.parse(localStorage.getItem('pp_recent') || '[]');
+        if (!Array.isArray(arr)) arr = [];
+        arr = arr.filter(function (x) { return x && x.id !== cur.id; });
+        arr.unshift(cur);
+        localStorage.setItem('pp_recent', JSON.stringify(arr.slice(0, 8)));
+    } catch (e) {}
+})();
+</script>
+@endpush
 @endsection

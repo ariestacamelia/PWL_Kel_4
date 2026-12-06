@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#1f3a2c">
     <title>@yield('title', 'Dashboard') | TB. Nusantara Ilmu</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -442,6 +443,90 @@ body.pp-leaving { opacity:0; }
         .pp-quote-dots button { width:9px; height:9px; padding:0; border:0; border-radius:999px; background:#d9ccb0; transition:width .35s, background-color .3s; }
         .pp-quote-dots button.on { width:28px; background:var(--pp-gold-d); }
         @media (prefers-reduced-motion: reduce) { .pp-top, .pp-quote-stage, .pp-spot { transition:none !important; } }
+
+        /* ===== Ronde 4: dorongan belanja & rasa percaya ===== */
+        .pp-open-pill { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.55rem; padding:.4rem .95rem; border-radius:999px; background:rgba(255,253,248,.8); border:1px solid var(--pp-line); font-size:.82rem; font-weight:700; color:var(--pp-forest); backdrop-filter:blur(4px); }
+        /* turun di bawah lingkaran "Koleksi Pilihan" agar tidak tumpang tindih */
+        .pp-hero .pp-open-pill { margin-top:2.6rem !important; }
+        @media (max-width:767.98px) { .pp-hero .pp-open-pill { margin-top:1rem !important; } }
+        .pp-open-pill small { font-weight:500; color:var(--pp-muted); font-size:.78rem; }
+        .pp-open-dot { width:9px; height:9px; border-radius:50%; background:#c0b9a8; position:relative; }
+        .pp-open-pill.on .pp-open-dot { background:#22c55e; }
+        .pp-open-pill.on .pp-open-dot::after { content:''; position:absolute; inset:0; border-radius:50%; background:#22c55e; animation:pp-ripple 1.8s ease-out infinite; }
+        @keyframes pp-ripple { to { transform:scale(3.2); opacity:0; } }
+        /* label di sampul */
+        .pp-tags { position:absolute; left:.5rem; bottom:.5rem; z-index:3; display:flex; flex-direction:column; align-items:flex-start; gap:.3rem; pointer-events:none; }
+        .pp-tag { display:inline-flex; align-items:center; gap:.3rem; font-size:.65rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:.25rem .6rem; border-radius:999px; color:#fff; box-shadow:0 4px 10px rgba(0,0,0,.25); }
+        .pp-tag-hot { background:linear-gradient(135deg, #e0693f, var(--pp-terra)); }
+        .pp-tag-new { background:linear-gradient(135deg, #3f6b4f, var(--pp-forest)); }
+        /* tombol keranjang cepat */
+        .pp-quick { margin-top:.75rem; }
+        .pp-quick-btn { border:1.5px solid var(--pp-forest); color:var(--pp-forest); background:transparent; border-radius:999px; padding:.42rem .8rem; font-size:.86rem; display:flex; align-items:center; justify-content:center; gap:.4rem; }
+        .pp-quick-btn i { transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+        .pp-quick-btn:hover, .pp-quick-btn:focus-visible { background:var(--pp-forest); color:#fff; border-color:var(--pp-forest); }
+        .pp-quick-btn:hover i { transform:translateX(3px) rotate(-10deg) scale(1.15); }
+        .pp-quick-btn.is-busy { pointer-events:none; opacity:.85; background:var(--pp-forest); color:#fff; }
+        /* cara belanja */
+        .pp-steps-row { position:relative; }
+        @media (min-width:768px) { .pp-steps-row::before { content:''; position:absolute; left:16%; right:16%; top:3.6rem; border-top:2px dashed rgba(184,147,90,.55); z-index:0; } }
+        .pp-step { position:relative; z-index:1; height:100%; text-align:center; padding:1.6rem 1.3rem 1.4rem; border-radius:1.3rem; background:var(--pp-paper); border:1px solid var(--pp-line); box-shadow:0 14px 28px -22px rgba(42,38,32,.5); transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s; }
+        .pp-step:hover { transform:translateY(-6px); border-color:rgba(184,147,90,.7); box-shadow:0 24px 36px -22px rgba(31,58,44,.5); }
+        .pp-step-ico { width:68px; height:68px; margin:0 auto .9rem; border-radius:50%; display:grid; place-items:center; font-size:1.7rem; color:#e8c98f; background:linear-gradient(135deg, var(--pp-forest-2), var(--pp-forest-3)); box-shadow:0 10px 20px -10px rgba(22,41,31,.7), 0 0 0 6px var(--pp-cream); transition:transform .4s cubic-bezier(.34,1.56,.64,1); }
+        .pp-step:hover .pp-step-ico { transform:rotate(-8deg) scale(1.1); }
+        .pp-step-no { position:absolute; top:.8rem; right:1rem; font-family:var(--pp-serif); font-weight:700; font-size:2.4rem; line-height:1; color:rgba(184,147,90,.28); }
+        .pp-step h3 { font-size:1.2rem; margin:0 0 .35rem; }
+        .pp-step p { margin:0; font-size:.9rem; color:var(--pp-muted); }
+        /* terakhir dilihat */
+        .pp-recent { display:flex; gap:.9rem; overflow-x:auto; padding:.3rem .2rem 1rem; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:var(--pp-gold) transparent; }
+        .pp-recent-item { flex:0 0 auto; width:250px; display:flex; align-items:center; gap:.8rem; padding:.7rem; border-radius:1rem; background:var(--pp-paper); border:1px solid var(--pp-line); text-decoration:none !important; scroll-snap-align:start; transition:transform .25s, box-shadow .25s, border-color .25s; }
+        .pp-recent-item:hover { transform:translateY(-4px); border-color:rgba(184,147,90,.7); box-shadow:0 16px 26px -18px rgba(31,58,44,.5); }
+        .pp-recent-item img { width:56px; aspect-ratio:3/4; object-fit:cover; border-radius:.4rem; box-shadow:0 6px 12px -6px rgba(42,38,32,.5); background:var(--pp-sand); }
+        .pp-recent-title { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-family:var(--pp-serif); font-weight:600; font-size:.95rem; line-height:1.25; color:var(--pp-forest); }
+        .pp-recent-price { display:block; margin-top:.25rem; font-weight:700; font-size:.85rem; color:var(--pp-gold-d); }
+        /* halaman detail: lencana kepercayaan */
+        .pp-trust { display:flex; flex-wrap:wrap; gap:.5rem .6rem; }
+        .pp-trust span { display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .8rem; border-radius:999px; background:var(--pp-sand); color:var(--pp-forest); font-size:.78rem; font-weight:600; }
+        .pp-trust i { color:var(--pp-gold-d); }
+
+        /* ===== Ronde 5: ramah HP & tablet ===== */
+        html, body { overflow-x:clip; }
+        img, svg { max-width:100%; }
+        /* background-attachment:fixed bermasalah di iOS/Android: pakai scroll biasa di layar sentuh */
+        @media (hover:none), (max-width:991.98px) { body { background-attachment:scroll; } }
+        /* area sentuh titik kutipan diperluas tanpa mengubah tampilan */
+        .pp-quote-dots button { position:relative; }
+        .pp-quote-dots button::after { content:''; position:absolute; inset:-10px -5px; }
+        @media (max-width:991.98px) {
+            .pp-nav .navbar-collapse { padding:.8rem 0 .4rem; }
+            .pp-nav .nav-link { padding:.65rem .5rem !important; }
+        }
+        @media (max-width:767.98px) {
+            main.container { padding-top:1rem; }
+            #koleksi::before { inset:-.7rem -.4rem -.6rem; border-radius:1.3rem; }
+            .pp-hero .pp-hero-actions { width:100%; }
+            .pp-hero .btn-pp-pill { padding:.65rem 1.25rem; }
+            .pp-open-pill { font-size:.78rem; padding:.4rem .85rem; }
+            .pp-band { padding:1.4rem .9rem 1.3rem; border-radius:1.2rem; }
+            .pp-band::before { font-size:7rem; }
+            .pp-section-title { font-size:1.45rem; }
+            .pp-quote { padding:2rem 1rem 1.5rem; border-radius:1.2rem; }
+            .pp-cta { padding:1.6rem 1.3rem; border-radius:1.2rem; }
+            .pp-cta .btn { width:100%; }
+            .pp-cta-ico { right:-1rem; font-size:7rem; }
+            .pp-step { padding:1.3rem 1rem 1.1rem; }
+            .pp-recent-item { width:220px; }
+            .pp-book { padding:.6rem; }
+            .pp-book-title { font-size:.95rem; }
+            .pp-book-foot { flex-wrap:wrap; }
+            .pp-quick-btn { font-size:.8rem; padding:.4rem .5rem; }
+            .pp-features { padding:1rem 1.1rem; }
+            .pp-footer { padding-top:2rem; }
+            .pp-top { width:44px; height:44px; left:.8rem; bottom:.8rem; }
+            .pp-chat { right:.8rem; bottom:.8rem; }
+        }
+        @media (max-width:380px) { .pp-hero h1 { font-size:1.85rem; } .pp-brand-name { font-size:1.05rem; } }
+        /* tanpa mouse (HP): hover tidak menahan efek "tersangkut" */
+        @media (hover:none) { .pp-book:hover, .pp-step:hover, .pp-recent-item:hover { transform:none; } }
     </style>
 </head>
 <body>
