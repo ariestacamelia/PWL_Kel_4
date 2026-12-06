@@ -21,7 +21,7 @@
 </div>
 <div class="row g-3">
     <div class="col-lg-8"><div class="card"><div class="card-body">
-        <h6>Grafik Penjualan 14 Hari Terakhir</h6><canvas id="salesChart" height="110"></canvas>
+        <h6>Grafik Penjualan 14 Hari Terakhir @if(request('date'))<small class="text-muted fw-normal">(s/d {{ $chartEnd->format('d M Y') }})</small>@endif</h6><canvas id="salesChart" height="110"></canvas>
     </div></div></div>
     <div class="col-lg-4"><div class="card"><div class="card-body">
         <h6><i class="bi bi-exclamation-triangle text-danger"></i> Stok Menipis (≤ {{ \App\Models\Book::LOW_STOCK }})</h6>

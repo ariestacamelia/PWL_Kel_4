@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -20,7 +21,9 @@ class DashboardController extends Controller
 
     public function admin(Request $request)
     {
-        $chart = Transaction::salesSeries(now()->subDays(13)->startOfDay(), now()->endOfDay());
+        $request->validate(['date' => 'nullable|date']);
+        $end = $request->filled('date') ? Carbon::parse($request->date)->endOfDay() : now()->endOfDay();
+        $chart = Transaction::salesSeries($end->copy()->subDays(13)->startOfDay(), $end);
 
         return view('dashboard.admin', [
             'totalBooks' => Book::count(),
@@ -33,6 +36,7 @@ class DashboardController extends Controller
                 ? Transaction::whereDate('created_at', $request->date)->latest()->paginate(15)->withQueryString()
                 : Transaction::latest()->limit(8)->get(),
             'chart' => $chart,
+            'chartEnd' => $end,
         ]);
     }
 

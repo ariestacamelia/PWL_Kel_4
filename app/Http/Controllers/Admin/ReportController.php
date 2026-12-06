@@ -23,7 +23,7 @@ class ReportController extends Controller
             'revenue' => Transaction::paid()->whereBetween('created_at', [$from, $to])->sum('total'),
             'countByStatus' => Transaction::whereBetween('created_at', [$from, $to])
                 ->selectRaw('payment_status, count(*) as c')->groupBy('payment_status')->pluck('c', 'payment_status'),
-            'chart' => Transaction::salesSeries($from, $to, $mode),
+            'chart' => Transaction::salesSeries($from, $to, $mode, $status),
         ]);
     }
 
