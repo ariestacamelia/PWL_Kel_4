@@ -40,10 +40,13 @@
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 g-lg-4">
         @foreach($bestSellers as $b)
         <div class="col"><div class="pp-book">
-            <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
-                <span class="pp-rank">#{{ $loop->iteration }}</span>
-                <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
-            </a>
+            <div class="pp-cover-wrap">
+                <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
+                    <span class="pp-rank">#{{ $loop->iteration }}</span>
+                    <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
+                </a>
+                @include('partials.wishlist-star', ['book' => $b])
+            </div>
             <div class="pp-book-cat">{{ $b->category->name }}</div>
             <a href="{{ route('catalog.show', $b) }}" class="pp-book-title">{{ $b->title }}</a>
             <div class="pp-book-author">{{ $b->author }}</div>
@@ -69,11 +72,14 @@
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
         @forelse($books as $b)
         <div class="col"><div class="pp-book">
-            <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
-                <span class="pp-no">No. {{ $books->firstItem() + $loop->index }}</span>
-                <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
-                @if($b->stock <= 0)<span class="pp-book-flag">Habis</span>@endif
-            </a>
+            <div class="pp-cover-wrap">
+                <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
+                    <span class="pp-no">No. {{ $books->firstItem() + $loop->index }}</span>
+                    <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
+                    @if($b->stock <= 0)<span class="pp-book-flag">Habis</span>@endif
+                </a>
+                @include('partials.wishlist-star', ['book' => $b])
+            </div>
             <div class="pp-book-cat">{{ $b->category->name }}</div>
             <a href="{{ route('catalog.show', $b) }}" class="pp-book-title">{{ $b->title }}</a>
             <div class="pp-book-author">{{ $b->author }}</div>
@@ -90,6 +96,7 @@
 </section>
 
 @push('scripts')
+@include('partials.wishlist-script')
 <script>
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener('click', function (e) {

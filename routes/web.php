@@ -78,5 +78,7 @@ Route::middleware(['auth', 'role:pembeli'])->name('')->group(function () {
     Route::delete('/keranjang/{book}', [Buyer\CartController::class, 'remove'])->name('cart.remove');
     Route::get('/checkout', [Buyer\OrderController::class, 'checkout'])->name('checkout');
     Route::post('/checkout', [Buyer\OrderController::class, 'store'])->name('checkout.store');
+    Route::get('/wishlist', [Buyer\WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/{book}', [Buyer\WishlistController::class, 'toggle'])->name('wishlist.toggle');
     Route::get('/pesanan-saya', [Buyer\OrderController::class, 'history'])->name('orders.history');
 });

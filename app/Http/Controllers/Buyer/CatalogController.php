@@ -27,6 +27,7 @@ class CatalogController extends Controller
             'heroBooks' => Book::latest()->limit(3)->get(),
             'totalBooks' => Book::count(),
             'banners' => $this->banners(),
+            'wishedIds' => auth()->user()?->isPembeli() ? auth()->user()->wishlistBooks()->pluck('books.id')->all() : [],
         ]);
     }
 

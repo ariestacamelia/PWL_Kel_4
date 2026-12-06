@@ -98,15 +98,17 @@ class Transaction extends Model
     /** Data grafik penjualan (hanya transaksi lunas). */
     public static function salesSeries(Carbon $from, Carbon $to, string $mode = 'daily', ?string $status = null): array
     {
+        // Tanpa filter / lunas: hitung transaksi lunas berdasarkan paid_at.
+        // Status lain (pending, gagal, kedaluwarsa): belum ada paid_at, jadi pakai created_at.
         if ($status === null || $status === 'paid') {
             $rows = static::paid()->whereNotNull('paid_at')->whereBetween('paid_at', [$from, $to])->get(['total', 'paid_at'])
                 ->each(fn ($r) => $r->chart_date = $r->paid_at);
-} else {
+        } else {
             $rows = static::where('payment_status', $status)->whereBetween('created_at', [$from, $to])->get(['total', 'created_at'])
                 ->each(fn ($r) => $r->chart_date = $r->created_at);
-}
-$fmt = $mode === 'monthly' ? 'Y-m' : 'Y-m-d';
-$grouped = $rows->groupBy(fn ($r) => $r->chart_date->format($fmt))->map->sum('total');
+        }
+        $fmt = $mode === 'monthly' ? 'Y-m' : 'Y-m-d';
+        $grouped = $rows->groupBy(fn ($r) => $r->chart_date->format($fmt))->map->sum('total');
 
         $labels = [];
         $data = [];

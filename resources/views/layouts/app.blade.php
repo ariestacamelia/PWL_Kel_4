@@ -187,6 +187,15 @@
         .pp-banner-empty small { color:var(--pp-gold); letter-spacing:.08em; }
 
         .pp-no { position:absolute; top:.5rem; right:.5rem; background:var(--pp-forest); color:#fff; font-weight:700; font-size:.72rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
+        .pp-cover-wrap { position:relative; }
+        .pp-wish { position:absolute; right:.5rem; bottom:.5rem; z-index:3; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
+                   border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#b9b3a6; font-size:1.05rem; line-height:1; cursor:pointer; text-decoration:none;
+                   box-shadow:0 2px 8px rgba(0,0,0,.25); transition:transform .15s, color .15s, background .15s; }
+        .pp-wish:hover { transform:scale(1.15); color:#e6b422; }
+        .pp-wish:active { transform:scale(.9); }
+        .pp-wish.is-on { color:#f5b301; background:#fff; }
+        .pp-wish.is-on i { animation:pp-pop .3s; }
+        @keyframes pp-pop { 50% { transform:scale(1.5) rotate(15deg); } }
         .pp-rank { position:absolute; top:.5rem; left:.5rem; background:var(--pp-gold-d); color:#fff; font-weight:700; font-size:.75rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
 
         .pp-chat { position:fixed; right:1.1rem; bottom:1.1rem; z-index:1040; display:flex; flex-direction:column; align-items:flex-end; gap:.7rem; }
@@ -252,6 +261,9 @@
                             <span class="badge bg-light text-primary">{{ ucfirst($u->role) }}</span></a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><a class="dropdown-item" href="{{ route('profile.edit') }}">Profil Saya</a></li>
+                            @if($u->isPembeli())
+                                <li><a class="dropdown-item" href="{{ route('wishlist.index') }}">Wishlist</a></li>
+                            @endif
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">@csrf
@@ -288,6 +300,7 @@
                 <h6>Jelajahi</h6>
                 <ul>
                     <li><a href="{{ route('catalog.index') }}">Katalog Buku</a></li>
+                    <li><a href="https://maps.app.goo.gl/aS5Vuux5ib92JKfQ7?g_st=ic" target="_blank" rel="noopener">Lokasi Kami</a></li>
                     @guest
                         <li><a href="{{ route('login') }}">Masuk</a></li>
                         <li><a href="{{ route('register') }}">Daftar</a></li>
@@ -309,7 +322,7 @@
             </div>
         </div>
         <div class="pp-footer-bottom d-flex flex-wrap justify-content-between gap-2">
-            <span>&copy; {{ date('Y') }} TB. Nusantara Ilmu &middot; Projek UAS PWL</span>
+            <span>&copy; {{ date('Y') }} TB. Nusantara Ilmu</span>
         </div>
     </div>
 </footer>

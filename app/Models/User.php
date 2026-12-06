@@ -30,6 +30,11 @@ class User extends Authenticatable
     public function isPembeli(): bool { return $this->role === 'pembeli'; }
     public function isStaff(): bool   { return in_array($this->role, ['admin', 'kasir']); }
 
+    public function wishlistBooks()
+    {
+        return $this->belongsToMany(Book::class, 'wishlists')->withTimestamps();
+    }
+
     public function transactions()
     {
         return $this->hasMany(Transaction::class, 'user_id');
