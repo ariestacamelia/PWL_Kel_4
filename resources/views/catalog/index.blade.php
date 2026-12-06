@@ -12,7 +12,7 @@
                 <a href="#koleksi" class="btn btn-pp-dark btn-pp-pill">Lihat Koleksi <i class="bi bi-arrow-right ms-1"></i></a>
                 @if($bestSellers->isNotEmpty())<a href="#terlaris" class="btn btn-pp-ghost btn-pp-pill">Buku Terlaris</a>@endif
             </div>
-            @if($totalBooks > 0)<div class="mt-4 small text-muted"><i class="bi bi-stars" style="color:var(--pp-gold-d)"></i> {{ $totalBooks }} judul buku tersedia</div>@endif
+            @if($totalBooks > 0)<div class="mt-4 small text-muted"><i class="bi bi-stars" style="color:var(--pp-gold-d)"></i> <span class="pp-count" data-to="{{ $totalBooks }}">{{ $totalBooks }}</span> judul buku tersedia</div>@endif
         </div>
         <div class="col-md-6">
             <div class="pp-hero-stack">
@@ -33,8 +33,18 @@
     </div>
 </div>
 
+@if($categories->isNotEmpty())
+<div class="pp-marquee mt-4" aria-hidden="true">
+    <div class="pp-marquee-track">
+        @for($i = 0; $i < 2; $i++)
+            @foreach($categories as $c)<span>{{ $c->name }}</span><i class="bi bi-diamond-fill"></i>@endforeach
+        @endfor
+    </div>
+</div>
+@endif
+
 @if($bestSellers->isNotEmpty())
-<section id="terlaris" class="mt-5">
+<section id="terlaris" class="mt-5 pp-band">
     <div class="pp-eyebrow">30 hari terakhir</div>
     <h2 class="pp-section-title mb-3">Buku Terlaris</h2>
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 g-lg-4">
@@ -85,7 +95,7 @@
             <div class="pp-book-author">{{ $b->author }}</div>
             <div class="pp-book-foot">
                 <div class="pp-book-price">@rp($b->sell_price)</div>
-                <small class="pp-stock {{ $b->stock > 0 ? 'text-success' : 'text-danger' }}">{{ $b->stock > 0 ? 'Stok: '.$b->stock : 'Stok habis' }}</small>
+                <small class="pp-stock {{ $b->stock <= 0 ? 'text-danger' : ($b->stock <= 5 ? 'pp-stock-low' : 'text-success') }}">{{ $b->stock > 0 ? ($b->stock <= 5 ? 'Tinggal '.$b->stock : 'Stok: '.$b->stock) : 'Stok habis' }}</small>
             </div>
         </div></div>
         @empty

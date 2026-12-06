@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -202,11 +203,32 @@
         .pp-rank { position:absolute; top:.5rem; left:.5rem; background:var(--pp-gold-d); color:#fff; font-weight:700; font-size:.75rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
 
         .pp-chat { position:fixed; right:1.1rem; bottom:1.1rem; z-index:1040; display:flex; flex-direction:column; align-items:flex-end; gap:.7rem; }
-        .pp-chat-fab { border:0; background:var(--pp-forest); color:#fff; border-radius:999px; padding:.75rem 1.2rem; font-weight:600; box-shadow:0 10px 24px -8px rgba(31,58,44,.6); display:flex; align-items:center; gap:.5rem; }
-        .pp-chat-fab:hover { background:var(--pp-forest-2); }
-        .pp-chat-fab i { color:var(--pp-gold); font-size:1.15rem; }
-        .pp-chat-panel { width:min(340px, calc(100vw - 2.2rem)); background:var(--pp-paper); border:1px solid var(--pp-line); border-radius:1rem; overflow:hidden; box-shadow:0 18px 40px -12px rgba(42,38,32,.35); }
+        .pp-chat-fab { position:relative; border:0; background:var(--pp-forest); color:#fff; border-radius:999px; padding:.75rem 1.2rem; font-weight:600; box-shadow:0 10px 24px -8px rgba(31,58,44,.6); display:flex; align-items:center; gap:.5rem;
+            animation:ppFabIn .6s cubic-bezier(.22,1,.36,1) .4s both;
+            transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, background-color .25s ease; }
+        .pp-chat-fab::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:0 0 0 0 rgba(176,141,72,.55); animation:ppFabPulse 2.8s ease-out 1.2s infinite; pointer-events:none; }
+        .pp-chat.is-open .pp-chat-fab::after { animation:none; }
+        .pp-chat-fab:hover { background:var(--pp-forest-2); transform:translateY(-3px); box-shadow:0 16px 30px -10px rgba(31,58,44,.7); }
+        .pp-chat-fab:active { transform:translateY(-1px) scale(.97); }
+        .pp-chat-fab i { color:var(--pp-gold); font-size:1.15rem; display:inline-block; transition:transform .45s cubic-bezier(.34,1.56,.64,1); }
+        .pp-chat-fab:hover i { transform:rotate(-12deg) scale(1.15); }
+        .pp-chat.is-open .pp-chat-fab i { transform:rotate(360deg) scale(1.05); }
+        .pp-chat-panel { width:min(340px, calc(100vw - 2.2rem)); background:var(--pp-paper); border:1px solid var(--pp-line); border-radius:1rem; overflow:hidden; box-shadow:0 18px 40px -12px rgba(42,38,32,.35);
+            transform-origin:bottom right; opacity:0; transform:translateY(16px) scale(.92); visibility:hidden; pointer-events:none;
+            transition:opacity .28s ease, transform .4s cubic-bezier(.22,1,.36,1), visibility 0s linear .4s; }
+        .pp-chat-panel.is-open { opacity:1; transform:none; visibility:visible; pointer-events:auto; transition:opacity .28s ease, transform .45s cubic-bezier(.34,1.3,.64,1), visibility 0s; }
         .pp-chat-panel[hidden] { display:none; }
+        .pp-chat-panel .pp-chat-body > * { opacity:0; transform:translateY(10px); transition:opacity .35s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+        .pp-chat-panel.is-open .pp-chat-body > * { opacity:1; transform:none; }
+        .pp-chat-panel.is-open .pp-chat-body > :nth-child(1) { transition-delay:.12s; }
+        .pp-chat-panel.is-open .pp-chat-body > :nth-child(2) { transition-delay:.2s; }
+        .pp-chat-panel.is-open .pp-chat-body > :nth-child(3) { transition-delay:.28s; }
+        .pp-chat-panel.is-open .pp-chat-body > :nth-child(4) { transition-delay:.36s; }
+        @keyframes ppFabIn { from { opacity:0; transform:translateY(20px) scale(.9); } to { opacity:1; transform:none; } }
+        @keyframes ppFabPulse { 0% { box-shadow:0 0 0 0 rgba(176,141,72,.5); } 70%,100% { box-shadow:0 0 0 16px rgba(176,141,72,0); } }
+        @media (prefers-reduced-motion: reduce) {
+            .pp-chat-fab, .pp-chat-fab::after, .pp-chat-fab i, .pp-chat-panel, .pp-chat-panel .pp-chat-body > * { animation:none !important; transition-duration:.01ms !important; transition-delay:0s !important; }
+        }
         .pp-chat-head { background:var(--pp-forest); color:#fff; padding:.9rem 1rem; display:flex; justify-content:space-between; align-items:flex-start; }
         .pp-chat-head strong { font-family:var(--pp-serif); font-size:1.1rem; display:block; }
         .pp-chat-head small { color:#cfd8cb; }
@@ -219,6 +241,94 @@
         .pp-chat-btn { background:#25d366; color:#fff; font-weight:700; border-radius:999px; padding:.6rem 1rem; }
         .pp-chat-btn:hover { background:#1eb757; color:#fff; }
         @media (max-width:575px) { .pp-chat-fab span { display:none; } .pp-chat-fab { padding:.85rem; } }
+    
+/* ===== Animasi ===== */
+@keyframes pp-rise { from { opacity:0; translate:0 22px; } to { opacity:1; translate:0 0; } }
+@keyframes pp-fade { from { opacity:0; } to { opacity:1; } }
+@keyframes pp-pop-in { from { opacity:0; translate:0 26px; scale:.9; } to { opacity:1; translate:0 0; scale:1; } }
+@keyframes pp-float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+@keyframes pp-spin-slow { to { rotate:360deg; } }
+/* perpindahan halaman */
+main.container { animation:pp-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+body { transition:opacity .18s ease; }
+body.pp-leaving { opacity:0; }
+/* hero katalog */
+.pp-hero .pp-eyebrow, .pp-hero h1, .pp-hero p.lead, .pp-hero .d-flex, .pp-hero .small.text-muted { animation:pp-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.pp-hero .pp-eyebrow { animation-delay:.05s; } .pp-hero h1 { animation-delay:.15s; } .pp-hero p.lead { animation-delay:.25s; }
+.pp-hero .d-flex { animation-delay:.35s; } .pp-hero .small.text-muted { animation-delay:.45s; }
+.pp-hero-stack img { animation:pp-pop-in .8s cubic-bezier(.2,.7,.2,1) both; transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, filter .4s; }
+.pp-hero-stack img:nth-child(1) { animation-delay:.3s; } .pp-hero-stack img:nth-child(2) { animation-delay:.45s; } .pp-hero-stack img:nth-child(3) { animation-delay:.6s; }
+/* buku yang ditunjuk mouse maju ke depan, yang lain sedikit mundur */
+.pp-hero-stack img { cursor:pointer; }
+.pp-hero-stack img:nth-child(n):hover { transform:rotate(0deg) translateY(-18px) scale(1.12); z-index:5;
+    box-shadow:0 34px 56px -12px rgba(31,58,44,.55), 0 8px 16px rgba(0,0,0,.18); }
+.pp-hero-stack:has(img:hover) img:not(:hover) { filter:brightness(.82) saturate(.9); }
+.pp-hero-seal { animation:pp-float 4s ease-in-out infinite; }
+.pp-hero-deco { animation:pp-spin-slow 40s linear infinite; }
+/* muncul saat di-scroll (hanya aktif jika JS jalan) */
+.js .pp-reveal { opacity:0; translate:0 26px; transition:opacity .6s ease, translate .6s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0ms); }
+.js .pp-reveal.is-in { opacity:1; translate:0 0; }
+/* kartu buku */
+.pp-book { will-change:transform; }
+.pp-book:hover { transform:translateY(-8px) scale(1.015); }
+.pp-book:active { transform:translateY(-3px) scale(.99); }
+.pp-book-cover::after { content:''; position:absolute; inset:0; background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform:translateX(-120%); transition:transform .7s; pointer-events:none; }
+.pp-book:hover .pp-book-cover::after { transform:translateX(120%); }
+.pp-book-title { transition:color .2s; } .pp-book:hover .pp-book-title { color:var(--pp-gold-d); }
+/* navbar & tombol */
+.pp-nav-center .nav-link { position:relative; }
+.pp-nav-center .nav-link::after { content:''; position:absolute; left:.5rem; right:.5rem; bottom:.2rem; height:2px; background:var(--pp-gold); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+.pp-nav-center .nav-link:hover::after { transform:scaleX(1); }
+.btn { transition:transform .15s, box-shadow .2s, background-color .2s, color .2s, border-color .2s; }
+.btn:hover { transform:translateY(-2px); } .btn:active { transform:translateY(0) scale(.97); }
+.pp-feature { transition:transform .25s; } .pp-feature:hover { transform:translateX(4px); } .pp-feature i { transition:transform .3s; } .pp-feature:hover i { transform:scale(1.2) rotate(-6deg); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .js .pp-reveal { opacity:1; translate:none; }
+}
+
+        /* ===== Desain Katalog ===== */
+        html { scroll-behavior:smooth; }
+        /* hero: pola titik halus + gelembung warna yang melayang */
+        .pp-hero::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(156,122,69,.16) 1px, transparent 1.2px); background-size:22px 22px; mask-image:linear-gradient(120deg, #000 0%, transparent 65%); -webkit-mask-image:linear-gradient(120deg, #000 0%, transparent 65%); pointer-events:none; }
+        .pp-hero::after { content:''; position:absolute; width:320px; height:320px; right:-90px; top:-110px; border-radius:50%; background:radial-gradient(circle, rgba(184,147,90,.32), transparent 68%); animation:pp-drift 9s ease-in-out infinite alternate; pointer-events:none; }
+        @keyframes pp-drift { to { translate:-50px 40px; scale:1.18; } }
+        .pp-hero .pp-eyebrow::before { content:''; display:inline-block; width:34px; height:1px; background:var(--pp-gold-d); vertical-align:middle; margin-right:.7rem; }
+        .pp-hero h1 { background:linear-gradient(100deg, var(--pp-forest) 55%, var(--pp-gold-d)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        /* judul seksi: ornamen garis emas */
+        .pp-section-title { position:relative; padding-bottom:.7rem; }
+        .pp-section-title::after { content:''; position:absolute; left:0; bottom:0; width:56px; height:3px; border-radius:3px; background:linear-gradient(90deg, var(--pp-gold-d), var(--pp-gold)); transition:width .5s cubic-bezier(.2,.8,.2,1); }
+        section:hover > .pp-section-title::after, .pp-section-title:hover::after { width:110px; }
+        /* pita kategori berjalan */
+        .pp-marquee { overflow:hidden; border-block:1px solid var(--pp-line); background:linear-gradient(90deg, var(--pp-sand), var(--pp-paper) 20%, var(--pp-paper) 80%, var(--pp-sand)); padding:.7rem 0; mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .pp-marquee-track { display:flex; align-items:center; gap:1.6rem; width:max-content; animation:pp-marquee 38s linear infinite; font-family:var(--pp-serif); font-style:italic; font-size:1.05rem; color:var(--pp-forest); white-space:nowrap; }
+        .pp-marquee:hover .pp-marquee-track { animation-play-state:paused; }
+        .pp-marquee i { color:var(--pp-gold); font-size:.5rem; }
+        @keyframes pp-marquee { to { transform:translateX(-50%); } }
+        /* kartu kategori */
+        .pp-cat { position:relative; overflow:hidden; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, background .3s, color .3s; }
+        .pp-cat i { transition:transform .4s cubic-bezier(.2,.8,.2,1), background .3s, color .3s; }
+        .pp-cat:hover i { transform:rotate(-8deg) scale(1.12); }
+        .pp-cat::after { content:''; position:absolute; inset:auto 0 0 0; height:3px; background:var(--pp-gold); transform:scaleX(0); transition:transform .35s; }
+        .pp-cat:hover::after, .pp-cat.active::after { transform:scaleX(1); }
+        /* buku terlaris: pita latar */
+        .pp-band { position:relative; padding:2rem 1.6rem 1.8rem; border-radius:1.5rem; background:linear-gradient(135deg, #f6ecd6, #efe0bd 60%, #e8d6ae); border:1px solid #e3d3ae; overflow:hidden; }
+        .pp-band::before { content:'\201C'; position:absolute; right:1.4rem; top:-1.2rem; font-family:var(--pp-serif); font-size:11rem; line-height:1; color:rgba(156,122,69,.14); pointer-events:none; }
+        .pp-band .pp-book { background:#fffdf8; }
+        .pp-rank { background:linear-gradient(135deg, #c9a465, var(--pp-gold-d)); box-shadow:0 4px 10px rgba(156,122,69,.45); }
+        /* sampul seperti buku: punggung buku & kilau tepi */
+        .pp-book-cover::before { content:''; position:absolute; left:0; top:0; bottom:0; width:9px; z-index:2; pointer-events:none; background:linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.18) 40%, transparent); }
+        .pp-book { overflow:visible; }
+        .pp-book-price { position:relative; }
+        .pp-book-price::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--pp-gold); transform:scaleX(0); transform-origin:left; transition:transform .35s; }
+        .pp-book:hover .pp-book-price::after { transform:scaleX(1); }
+        .pp-stock-low { color:var(--pp-terra); }
+        .pp-stock-low::before { animation:pp-blink 1.4s ease-in-out infinite; }
+        @keyframes pp-blink { 50% { opacity:.25; scale:1.5; } }
+        /* pencarian: sorotan saat fokus */
+        .pp-search { transition:box-shadow .3s, border-color .3s; }
+        .pp-search:focus-within { border-color:var(--pp-gold); box-shadow:0 0 0 4px rgba(184,147,90,.18), 0 10px 26px -14px rgba(31,58,44,.3); }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
     </style>
 </head>
 <body>
@@ -332,6 +442,61 @@
 
 @if(! $u?->isStaff())@include('partials.contact')@endif
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+
+    // Muncul bertahap saat di-scroll
+    var targets = Array.prototype.slice.call(document.querySelectorAll('.pp-features .col-6, .pp-section-title, .pp-eyebrow, .pp-search, .pagination'));
+    // kartu buku: yang dianimasikan kolom pembungkusnya, supaya efek hover kartu tidak terganggu
+    document.querySelectorAll('.pp-book').forEach(function (b) { if (b.parentElement) targets.push(b.parentElement); });
+    targets.forEach(function (el) {
+        if (el.closest('.pp-hero')) return;
+        el.classList.add('pp-reveal');
+        var siblings = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+        el.style.setProperty('--d', Math.min(siblings % 4, 3) * 80 + 'ms');
+    });
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: .08, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.pp-reveal').forEach(function (el) { io.observe(el); });
+    } else {
+        document.querySelectorAll('.pp-reveal').forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    // Transisi keluar halaman saat klik link internal
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target && a.target !== '_self') return;
+        if (a.hasAttribute('download') || a.hasAttribute('data-bs-toggle') || a.hasAttribute('data-chat-toggle')) return;
+        var url;
+        try { url = new URL(a.href, location.href); } catch (_) { return; }
+        if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
+        if (url.pathname === location.pathname && url.search === location.search) return; // anchor / halaman sama
+        e.preventDefault();
+        document.body.classList.add('pp-leaving');
+        setTimeout(function () { location.href = a.href; }, 170);
+    });
+    window.addEventListener('pageshow', function () { document.body.classList.remove('pp-leaving'); });
+
+    // Angka naik perlahan (hitung mundur ke angka sebenarnya)
+    document.querySelectorAll('.pp-count').forEach(function (el) {
+        var to = parseInt(el.dataset.to, 10) || 0;
+        if (to < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var start = null, dur = 1200;
+        el.textContent = '0';
+        function tick(t) {
+            if (start === null) start = t;
+            var p = Math.min((t - start) / dur, 1);
+            el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(tick);
+        }
+        setTimeout(function () { requestAnimationFrame(tick); }, 500);
+    });
+})();</script>
 @stack('scripts')
 </body>
 </html>

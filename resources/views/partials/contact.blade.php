@@ -35,8 +35,29 @@
 </div>
 @push('scripts')
 <script>
-document.querySelectorAll('[data-chat-toggle]').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); var p = document.getElementById('ppChatPanel'); p.hidden = !p.hidden; });
-});
+(function () {
+    var wrap = document.getElementById('ppChat');
+    var panel = document.getElementById('ppChatPanel');
+    var timer = null;
+    function open() {
+        clearTimeout(timer);
+        panel.hidden = false;
+        void panel.offsetWidth; // paksa reflow supaya transisi berjalan
+        panel.classList.add('is-open');
+        wrap.classList.add('is-open');
+    }
+    function close() {
+        panel.classList.remove('is-open');
+        wrap.classList.remove('is-open');
+        timer = setTimeout(function () { if (!panel.classList.contains('is-open')) panel.hidden = true; }, 420);
+    }
+    document.querySelectorAll('[data-chat-toggle]').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+            e.preventDefault();
+            panel.classList.contains('is-open') ? close() : open();
+        });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) close(); });
+})();
 </script>
 @endpush
