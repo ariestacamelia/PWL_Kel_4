@@ -10,7 +10,23 @@
             <td>@include('partials.status-badge', ['trx' => $o])</td>
             <td>{{ \App\Models\Transaction::ORDER_STATUSES[$o->order_status] ?? $o->order_status }}</td>
             <td class="text-end">
-                @if($o->payment_status === 'pending')<a href="{{ route('payment.show', $o) }}" class="btn btn-sm btn-warning">Bayar</a>@endif
+               @if(
+                    $o->payment_status === 'pending' &&
+                    (
+                        $o->channel !== 'online' ||
+                        in_array($o->order_status, [
+                            'menunggu_pembayaran',
+                            'diproses',
+                            'siap_diambil',
+                            'sudah_diambil',
+                            'selesai',
+                        ], true)
+                    )
+                )
+                    <a href="{{ route('payment.show', $o) }}" class="btn btn-sm btn-warning">
+                        Bayar Sekarang
+                    </a>
+                @endif
                 <a href="{{ route('nota.show', $o) }}" class="btn btn-sm btn-outline-secondary">Detail</a></td></tr>
     @empty <tr><td colspan="7" class="text-center text-muted">Belum ada pembelian.</td></tr> @endforelse
     </tbody></table></div></div>
