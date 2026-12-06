@@ -4,7 +4,7 @@
 <h4 class="mb-3">Dashboard Admin</h4>
 <div class="row g-3 mb-4">
     @foreach([
-        ['Total Buku', $totalBooks, 'bi-book', 'primary'],
+        ['Total Produk', $totalBooks, 'bi-book', 'primary'],
         ['Total Kategori', $totalCategories, 'bi-tags', 'info'],
         ['Total Stok', $totalStock, 'bi-boxes', 'warning'],
         ['Transaksi Lunas', $totalTransactions, 'bi-receipt', 'success'],

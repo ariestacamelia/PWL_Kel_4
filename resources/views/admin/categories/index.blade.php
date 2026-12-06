@@ -6,7 +6,7 @@
     <a href="{{ route('admin.categories.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Tambah Kategori</a>
 </div>
 <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
-    <thead><tr><th>Nama</th><th>Awalan Kode</th><th>Deskripsi</th><th>Jumlah Buku</th><th class="text-end">Aksi</th></tr></thead><tbody>
+    <thead><tr><th>Nama</th><th>Awalan Kode</th><th>Deskripsi</th><th>Jumlah Total</th><th class="text-end">Aksi</th></tr></thead><tbody>
     @forelse($categories as $c)
         <tr><td>{{ $c->name }}</td><td><code>{{ $c->code_prefix }}</code></td><td>{{ $c->description ?? '-' }}</td><td>{{ $c->books_count }}</td>
             <td class="text-end">

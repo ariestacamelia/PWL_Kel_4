@@ -13,7 +13,7 @@
 </div>
 <div class="card"><div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-        <h6 class="mb-0">Transaksi Terakhir Saya</h6>
+        <h6 class="mb-0">Riwayat Transaksi</h6>
         <form class="d-flex gap-2" method="GET">
             <input type="date" name="date" value="{{ request('date') }}" class="form-control form-control-sm">
             <button class="btn btn-sm btn-outline-primary">Filter</button>

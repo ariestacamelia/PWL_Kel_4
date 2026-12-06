@@ -27,7 +27,7 @@
 </div></div></div>
 @if($related->count())
 <div class="pp-eyebrow">Mungkin kamu suka</div>
-<h2 class="pp-section-title mb-3">Buku Terkait</h2>
+<h2 class="pp-section-title mb-3">Produk Terkait</h2>
 <div class="row row-cols-2 row-cols-md-4 g-3 g-lg-4">
     @foreach($related as $r)
     <div class="col"><div class="pp-book">
