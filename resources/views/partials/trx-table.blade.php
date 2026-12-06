@@ -9,7 +9,27 @@
             <td>{{ $t->buyer->name ?? $t->customer_name ?? '-' }}</td>
             <td class="text-end">@rp($t->total)</td>
             <td>@include('partials.status-badge', ['trx' => $t])</td>
-            <td><a class="btn btn-outline-secondary btn-sm" href="{{ route('nota.show', $t) }}">Nota</a></td>
+            <td>
+            <div class="d-flex gap-1">
+                <a class="btn btn-outline-secondary btn-sm"
+                href="{{ route('nota.show', $t) }}">
+                    Nota
+                </a>
+
+                @if(request()->routeIs('kasir.history') && in_array($t->payment_status, ['failed', 'expired']))
+                    <form method="POST"
+                        action="{{ route('kasir.history.destroy', $t) }}"
+                        onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-trash"></i> Hapus
+                        </button>
+                    </form>
+                @endif
+            </div>
+        </td>
         </tr>
     @empty
         <tr><td colspan="6" class="text-center text-muted">Belum ada transaksi.</td></tr>

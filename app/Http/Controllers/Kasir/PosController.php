@@ -104,6 +104,28 @@ class PosController extends Controller
         return view('kasir.history', compact('transactions'));
     }
 
+    public function destroyTransaction(Request $request, Transaction $transaction)
+    {
+        // Pastikan transaksi milik kasir yang sedang login.
+        abort_unless(
+            $transaction->cashier_id === $request->user()->id
+            && $transaction->channel === 'kasir',
+            404
+        );
+
+        // Transaksi yang sudah lunas atau masih menunggu pembayaran
+        // tidak boleh dihapus agar riwayat penjualan dan pembayaran aman.
+        abort_unless(
+            in_array($transaction->payment_status, ['failed', 'expired']),
+            403,
+            'Hanya transaksi gagal atau kedaluwarsa yang dapat dihapus.'
+        );
+
+        $transaction->delete();
+
+        return back()->with('success', 'Transaksi berhasil dihapus.');
+    }
+
     /** Pesanan online (pembeli) yang perlu disiapkan / diambil. */
     public function orders()
     {

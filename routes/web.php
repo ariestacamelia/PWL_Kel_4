@@ -64,6 +64,7 @@ Route::middleware(['auth', 'role:kasir,admin'])->prefix('kasir')->name('kasir.')
     Route::delete('/transaksi/{book}', [Kasir\PosController::class, 'remove'])->name('pos.remove');
     Route::post('/transaksi/bayar', [Kasir\PosController::class, 'checkout'])->name('pos.checkout');
     Route::get('/riwayat', [Kasir\PosController::class, 'history'])->name('history');
+    Route::delete('/riwayat/{transaction}', [Kasir\PosController::class, 'destroyTransaction'])->name('history.destroy');
     Route::get('/pesanan', [Kasir\PosController::class, 'orders'])->name('orders');
     Route::patch('/pesanan/{transaction}', [Kasir\PosController::class, 'updateOrder'])->name('orders.update');
 });
