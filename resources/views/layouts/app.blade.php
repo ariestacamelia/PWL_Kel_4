@@ -187,6 +187,9 @@
         .pp-banner-empty small { color:var(--pp-gold); letter-spacing:.08em; }
 
         .pp-no { position:absolute; top:.5rem; right:.5rem; background:var(--pp-forest); color:#fff; font-weight:700; font-size:.72rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
+        .pp-notif { display:inline-flex; align-items:center; justify-content:center; min-width:1.05rem; height:1.05rem; padding:0 .25rem; margin-left:.3rem; vertical-align:super;
+                    border-radius:999px; background:#d92d20; color:#fff; font-size:.62rem; font-weight:700; line-height:1; letter-spacing:0; box-shadow:0 0 0 2px #fff; animation:pp-ping 2s infinite; }
+        @keyframes pp-ping { 0% { box-shadow:0 0 0 2px #fff, 0 0 0 2px rgba(217,45,32,.6); } 70%,100% { box-shadow:0 0 0 2px #fff, 0 0 0 8px rgba(217,45,32,0); } }
         .pp-cover-wrap { position:relative; }
         .pp-wish { position:absolute; right:.5rem; bottom:.5rem; z-index:3; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
                    border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#b9b3a6; font-size:1.05rem; line-height:1; cursor:pointer; text-decoration:none;
@@ -231,19 +234,19 @@
             <ul class="navbar-nav pp-nav-center mt-3 mt-lg-0">
                 @if($u?->isAdmin())
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.books.index') }}">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('admin.books.index') }}">Produk @include('partials.nav-badge', ['n' => $navBadges['produk']])</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.categories.index') }}">Kategori</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}">User</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.index') }}">Laporan</a></li>
                 @endif
                 @if($u?->isKasir())
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.pos') }}">Transaksi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.orders') }}">Pesanan Online</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.orders') }}">Pesanan Online @include('partials.nav-badge', ['n' => $navBadges['pesanan']])</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
                 @endif
                 @if($u?->isPembeli())
                     <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('pembeli.dashboard') }}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('pembeli.dashboard') }}">Dashboard @include('partials.nav-badge', ['n' => $navBadges['dashboard']])</a></li>
                 @endif
                 @guest
                     <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>

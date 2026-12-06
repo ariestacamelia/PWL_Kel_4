@@ -141,6 +141,11 @@ class PosController extends Controller
         // Pastikan transaksi merupakan pesanan online.
         abort_unless($transaction->channel === 'online', 404);
 
+        // Catat kasir yang menangani pesanan agar muncul di riwayat dashboard kasir tersebut.
+        if (! $transaction->cashier_id) {
+            $transaction->update(['cashier_id' => $request->user()->id]);
+        }
+
         // Proses persetujuan atau penolakan pesanan.
         if ($request->has('action')) {
             $data = $request->validate([
