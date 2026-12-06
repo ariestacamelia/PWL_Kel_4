@@ -227,12 +227,10 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.users.index') }}">User</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.index') }}">Laporan</a></li>
                 @endif
-                @if($u?->isStaff())
+                @if($u?->isKasir())
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.pos') }}">Transaksi</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.orders') }}">Pesanan Online</a></li>
-                    @if($u->isKasir())
-                        <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
-                    @endif
+                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
                 @endif
                 @if($u?->isPembeli())
                     <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>

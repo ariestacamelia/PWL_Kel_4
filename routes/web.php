@@ -56,7 +56,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 });
 
 // ---------- Kasir ----------
-Route::middleware(['auth', 'role:kasir,admin'])->prefix('kasir')->name('kasir.')->group(function () {
+Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'kasir'])->name('dashboard');
     Route::get('/transaksi', [Kasir\PosController::class, 'index'])->name('pos');
     Route::post('/transaksi/tambah', [Kasir\PosController::class, 'add'])->name('pos.add');

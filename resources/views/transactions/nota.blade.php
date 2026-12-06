@@ -36,7 +36,7 @@
 <div class="d-flex gap-2 mt-3 d-print-none">
     <button onclick="window.print()" class="btn btn-primary"><i class="bi bi-printer"></i> Cetak Nota</button>
     @if($trx->payment_status === 'pending')<a href="{{ route('payment.show', $trx) }}" class="btn btn-warning">Lanjutkan Pembayaran</a>@endif
-    <a href="{{ auth()->user()->isPembeli() ? route('pembeli.dashboard') : route('kasir.pos') }}" class="btn btn-light">Kembali</a>
+    <a href="{{ auth()->user()->isPembeli() ? route('pembeli.dashboard') : (auth()->user()->isAdmin() ? route('admin.reports.index') : route('kasir.pos')) }}" class="btn btn-light">Kembali</a>
 </div>
 </div></div>
 @endsection
