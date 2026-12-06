@@ -123,11 +123,14 @@
         .pp-hero .btn-pp-ghost { background:rgba(255,253,248,.7); color:var(--pp-forest); border:1px solid var(--pp-forest); }
         .pp-hero .btn-pp-ghost:hover { background:var(--pp-forest); color:#fff; }
         .pp-hero-stack { position:relative; height:340px; }
-        .pp-hero-stack img { position:absolute; width:46%; aspect-ratio:3/4; object-fit:cover; border-radius:.45rem; box-shadow:0 22px 40px -12px rgba(31,58,44,.45), 0 4px 10px rgba(0,0,0,.12); background:#fff; }
-        .pp-hero-stack img:nth-child(1) { left:2%; top:14%; transform:rotate(-7deg); }
-        .pp-hero-stack img:nth-child(2) { left:27%; top:0; transform:rotate(1deg); z-index:2; width:50%; }
-        .pp-hero-stack img:nth-child(3) { right:0; top:20%; transform:rotate(8deg); }
-        .pp-hero-seal { position:absolute; right:3%; bottom:-4%; z-index:3; width:104px; height:104px; border-radius:50%; background:var(--pp-forest); color:#f3e6cc; display:grid; place-items:center; text-align:center; font-family:var(--pp-serif); font-size:.95rem; line-height:1.15; padding:.5rem; box-shadow:0 10px 24px rgba(31,58,44,.35); }
+        .pp-hero-stack .pp-hero-book { display:block; overflow:hidden; position:absolute; width:46%; aspect-ratio:3/4; object-fit:cover; border-radius:.45rem; box-shadow:0 22px 40px -12px rgba(31,58,44,.45), 0 4px 10px rgba(0,0,0,.12); background:#fff; }
+        .pp-hero-book img { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+        .pp-hero-stack .pp-hero-book:nth-child(1) { left:2%; top:14%; transform:rotate(-7deg); }
+        .pp-hero-stack .pp-hero-book:nth-child(2) { left:27%; top:0; transform:rotate(1deg); z-index:2; width:50%; }
+        .pp-hero-stack .pp-hero-book:nth-child(3) { right:0; top:20%; transform:rotate(8deg); }
+        .pp-hero-actions { position:relative; width:fit-content; max-width:100%; }
+        .pp-hero-seal { position:absolute; left:100%; top:.9rem; margin-left:1.3rem; z-index:3; pointer-events:none; width:112px; height:112px; border-radius:50%; background:var(--pp-forest); color:#f3e6cc; display:grid; place-items:center; text-align:center; font-family:var(--pp-serif); font-size:.95rem; line-height:1.15; padding:.5rem; box-shadow:0 10px 24px rgba(31,58,44,.35); }
+        @media (max-width:767.98px) { .pp-hero-seal { position:relative; left:auto; top:auto; margin-left:.4rem; width:76px; height:76px; font-size:.78rem; } }
         .pp-hero-seal small { display:block; font-family:var(--bs-body-font-family); letter-spacing:.12em; font-size:.55rem; text-transform:uppercase; color:var(--pp-gold); margin-top:.15rem; }
         .pp-hero-deco { position:absolute; inset:auto auto -60px -60px; width:220px; height:220px; border-radius:50%; border:1px solid rgba(184,147,90,.35); }
         .pp-features { margin-top:-1.6rem; position:relative; z-index:5; background:var(--pp-paper); border:1px solid var(--pp-line); border-radius:1.1rem; box-shadow:0 14px 34px -14px rgba(42,38,32,.18); padding:1.1rem 1.4rem; }
@@ -175,7 +178,6 @@
         @media (max-width:767.98px) {
             .pp-hero { padding:2.2rem 1.4rem 3.2rem; border-radius:1.2rem; }
             .pp-hero-stack { height:260px; margin-top:1.8rem; }
-            .pp-hero-seal { width:84px; height:84px; font-size:.8rem; }
             .pp-features { margin-top:-1rem; }
         }
 
@@ -256,13 +258,13 @@ body.pp-leaving { opacity:0; }
 .pp-hero .pp-eyebrow, .pp-hero h1, .pp-hero p.lead, .pp-hero .d-flex, .pp-hero .small.text-muted { animation:pp-rise .7s cubic-bezier(.2,.7,.2,1) both; }
 .pp-hero .pp-eyebrow { animation-delay:.05s; } .pp-hero h1 { animation-delay:.15s; } .pp-hero p.lead { animation-delay:.25s; }
 .pp-hero .d-flex { animation-delay:.35s; } .pp-hero .small.text-muted { animation-delay:.45s; }
-.pp-hero-stack img { animation:pp-pop-in .8s cubic-bezier(.2,.7,.2,1) both; transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, filter .4s; }
-.pp-hero-stack img:nth-child(1) { animation-delay:.3s; } .pp-hero-stack img:nth-child(2) { animation-delay:.45s; } .pp-hero-stack img:nth-child(3) { animation-delay:.6s; }
+.pp-hero-stack .pp-hero-book { animation:pp-pop-in .8s cubic-bezier(.2,.7,.2,1) both; transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, filter .4s; }
+.pp-hero-stack .pp-hero-book:nth-child(1) { animation-delay:.3s; } .pp-hero-stack .pp-hero-book:nth-child(2) { animation-delay:.45s; } .pp-hero-stack .pp-hero-book:nth-child(3) { animation-delay:.6s; }
 /* buku yang ditunjuk mouse maju ke depan, yang lain sedikit mundur */
-.pp-hero-stack img { cursor:pointer; }
-.pp-hero-stack img:nth-child(n):hover { transform:rotate(0deg) translateY(-18px) scale(1.12); z-index:5;
+.pp-hero-stack .pp-hero-book { cursor:pointer; }
+.pp-hero-stack .pp-hero-book:nth-child(n):hover { transform:rotate(0deg) translateY(-18px) scale(1.12); z-index:5;
     box-shadow:0 34px 56px -12px rgba(31,58,44,.55), 0 8px 16px rgba(0,0,0,.18); }
-.pp-hero-stack:has(img:hover) img:not(:hover) { filter:brightness(.82) saturate(.9); }
+.pp-hero-stack:has(.pp-hero-book:hover) .pp-hero-book:not(:hover) { filter:brightness(.82) saturate(.9); }
 .pp-hero-seal { animation:pp-float 4s ease-in-out infinite; }
 .pp-hero-deco { animation:pp-spin-slow 40s linear infinite; }
 /* muncul saat di-scroll (hanya aktif jika JS jalan) */
@@ -329,6 +331,117 @@ body.pp-leaving { opacity:0; }
         .pp-search { transition:box-shadow .3s, border-color .3s; }
         .pp-search:focus-within { border-color:var(--pp-gold); box-shadow:0 0 0 4px rgba(184,147,90,.18), 0 10px 26px -14px rgba(31,58,44,.3); }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+        /* ===== Detail tambahan: latar & ornamen ===== */
+        /* latar halaman: serat kertas halus + semburat warna di sudut (tidak polos) */
+        body {
+            background-color:var(--pp-cream);
+            background-image:
+                radial-gradient(720px 480px at 3% 6%, rgba(184,147,90,.16), transparent 70%),
+                radial-gradient(640px 520px at 99% 34%, rgba(31,58,44,.07), transparent 70%),
+                radial-gradient(720px 520px at 8% 96%, rgba(180,83,47,.07), transparent 70%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-attachment:fixed;
+        }
+        /* ikon-ikon kecil melayang di hero */
+        .pp-float-ico { position:absolute; z-index:1; color:var(--pp-gold-d); opacity:.5; font-size:1.6rem; pointer-events:none; animation:pp-bob 6s ease-in-out infinite; }
+        .pp-float-ico.i1 { left:46%; top:11%; font-size:1.35rem; }
+        .pp-float-ico.i2 { left:40%; bottom:16%; font-size:1.9rem; animation-delay:-2s; opacity:.38; }
+        .pp-float-ico.i3 { left:34%; top:7%; font-size:1.2rem; animation-delay:-4s; opacity:.4; }
+        @keyframes pp-bob { 0%,100% { translate:0 0; rotate:-4deg; } 50% { translate:0 -12px; rotate:6deg; } }
+        @media (max-width:767.98px) { .pp-float-ico { display:none; } }
+        /* bar fitur: ikon berlingkar, sekat putus-putus, garis emas di atas */
+        .pp-features { overflow:hidden; }
+        .pp-features::before { content:''; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, transparent, var(--pp-gold), var(--pp-gold-d), var(--pp-gold), transparent); }
+        .pp-feature > i { flex:0 0 auto; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 30% 30%, #fff, var(--pp-sand)); border:1px solid var(--pp-line); font-size:1.25rem; }
+        @media (min-width:768px) { .pp-features .row > div + div .pp-feature { border-left:1px dashed #d9ccb0; padding-left:1.4rem; } }
+        /* pembatas ornamen antar bagian */
+        .pp-divider { display:flex; align-items:center; gap:1rem; margin:3rem auto 0; max-width:420px; color:var(--pp-gold-d); }
+        .pp-divider::before, .pp-divider::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--pp-gold)); }
+        .pp-divider::after { background:linear-gradient(270deg, transparent, var(--pp-gold)); }
+        .pp-divider i { font-size:1.1rem; }
+        .pp-divider i:nth-child(1), .pp-divider i:nth-child(3) { font-size:.55rem; opacity:.7; }
+        .text-center > .pp-section-title::after { left:50%; translate:-50% 0; }
+        /* pita Buku Terlaris: garis diagonal tipis */
+        .pp-band::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(135deg, rgba(156,122,69,.06) 0 2px, transparent 2px 16px); mask-image:linear-gradient(90deg, transparent 30%, #000); -webkit-mask-image:linear-gradient(90deg, transparent 30%, #000); pointer-events:none; }
+        .pp-band > * { position:relative; z-index:1; }
+        /* kartu buku: kertas sedikit bergradasi, tepi emas saat disorot */
+        .pp-book { background:linear-gradient(180deg, #fffdf8, #fbf5e8); }
+        .pp-book:hover { border-color:rgba(184,147,90,.65); }
+        /* bagian Semua Koleksi: panel kaca di balik kartu */
+        #koleksi { position:relative; }
+        #koleksi::before { content:''; position:absolute; z-index:-1; inset:3.2rem -1.2rem -1rem; border-radius:1.6rem; background:linear-gradient(180deg, rgba(241,232,216,.55), rgba(241,232,216,0) 60%); border:1px solid rgba(232,223,205,.7); }
+        /* footer: pola titik + garis emas di atas */
+        .pp-footer { position:relative; background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.3px), linear-gradient(180deg, var(--pp-forest), var(--pp-forest-3)); background-size:22px 22px, 100% 100%; }
+        .pp-footer::before { content:''; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg, transparent, var(--pp-gold), var(--pp-gold-d), var(--pp-gold), transparent); }
+
+        /* ===== Ronde 2: kontras & ornamen lebih tegas ===== */
+        /* pola buku-bintang-berlian di latar halaman */
+        body { background-image:
+            radial-gradient(760px 520px at 2% 5%, rgba(184,147,90,.24), transparent 70%),
+            radial-gradient(680px 560px at 100% 30%, rgba(31,58,44,.11), transparent 70%),
+            radial-gradient(760px 560px at 6% 98%, rgba(180,83,47,.11), transparent 70%),
+            url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='150'%20height='150'%20viewBox='0%200%20150%20150'%20fill='none'%20stroke='%239c7a45'%20stroke-opacity='.2'%20stroke-width='1.5'%20stroke-linejoin='round'%3E%3Cpath%20d='M22%2040c9-6%2018-6%2025%200v28c-7-6-16-6-25%200z'/%3E%3Cpath%20d='M47%2040c7-6%2016-6%2025%200v28c-9-6-18-6-25%200z'/%3E%3Cpath%20d='M108%20100l7%207-7%207-7-7z'/%3E%3Ccircle%20cx='112'%20cy='32'%20r='3'/%3E%3Ccircle%20cx='34'%20cy='116'%20r='3'/%3E%3Cpath%20d='M96%2054l3%206%206%201-4.5%204%201.2%206-5.7-3-5.7%203%201.2-6-4.5-4%206-1z'/%3E%3C/svg%3E"); background-attachment:fixed; }
+        /* hero: ikon lebih jelas + bentuk geometri berputar */
+        .pp-float-ico { opacity:.8 !important; font-size:2rem; text-shadow:0 6px 14px rgba(156,122,69,.35); }
+        .pp-float-ico.i1 { font-size:1.7rem; } .pp-float-ico.i2 { font-size:2.6rem; } .pp-float-ico.i3 { font-size:1.6rem; }
+        .pp-shape { position:absolute; z-index:0; border:1.5px solid rgba(156,122,69,.45); pointer-events:none; animation:pp-spin-slow 38s linear infinite; }
+        .pp-shape.s1 { width:92px; height:92px; left:42%; top:56%; border-radius:18px; }
+        .pp-shape.s2 { width:56px; height:56px; left:51%; top:6%; border-radius:50%; border-style:dashed; animation-direction:reverse; }
+        @media (max-width:767.98px) { .pp-shape { display:none; } }
+        /* bar fitur: panel hijau tua bernuansa emas */
+        .pp-features { background:linear-gradient(135deg, var(--pp-forest-3), var(--pp-forest-2)); border-color:var(--pp-forest-3); box-shadow:0 18px 36px -14px rgba(22,41,31,.55); }
+        .pp-features::after { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px); background-size:18px 18px; pointer-events:none; }
+        .pp-features .row { position:relative; z-index:1; }
+        .pp-feature strong { color:#fff; } .pp-feature span { color:#c9d4c6; }
+        .pp-feature > i { background:rgba(255,255,255,.07); border-color:rgba(184,147,90,.6); color:#e8c98f; }
+        @media (min-width:768px) { .pp-features .row > div + div .pp-feature { border-left-color:rgba(255,255,255,.2); } }
+        /* pita kategori: strip emas */
+        .pp-marquee { border:0; border-radius:999px; padding:.8rem 0; background:linear-gradient(90deg, #c9a465, #ecd5a0 50%, #c9a465); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 10px 22px -12px rgba(156,122,69,.7); -webkit-mask-image:none; mask-image:none; }
+        .pp-marquee-track { color:var(--pp-forest-3); font-weight:600; }
+        .pp-marquee i { color:var(--pp-forest-2); }
+        /* pita Buku Terlaris: lebih kontras */
+        .pp-band { box-shadow:0 22px 40px -26px rgba(156,122,69,.8); }
+        .pp-band::after { background:repeating-linear-gradient(135deg, rgba(156,122,69,.1) 0 2px, transparent 2px 16px); }
+        /* banner ajakan hubungi kami */
+        .pp-cta { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; padding:2.2rem 2.4rem; border-radius:1.5rem; color:#e9e0cc;
+            background:radial-gradient(500px 240px at 90% 0%, rgba(184,147,90,.35), transparent 70%), linear-gradient(120deg, var(--pp-forest-3), var(--pp-forest-2)); box-shadow:0 24px 44px -24px rgba(22,41,31,.7); }
+        .pp-cta::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.3px); background-size:20px 20px; pointer-events:none; }
+        .pp-cta-ico { position:absolute; right:7rem; bottom:-2.2rem; font-size:9rem; line-height:1; color:rgba(232,201,143,.13); rotate:-14deg; pointer-events:none; }
+        .pp-cta > div, .pp-cta > .btn { position:relative; z-index:1; }
+        .pp-cta .pp-eyebrow { color:#e8c98f; }
+        .pp-cta h2 { color:#fff; font-size:clamp(1.4rem,3vw,2rem); margin:.3rem 0 .4rem; }
+        .pp-cta p { margin:0; max-width:34rem; color:#cfd8cb; }
+        .btn-pp-gold { background:linear-gradient(135deg, #d8b373, var(--pp-gold-d)); color:#fff; border:0; font-weight:700; padding:.8rem 1.7rem; box-shadow:0 10px 22px -10px rgba(0,0,0,.6); }
+        .btn-pp-gold:hover { color:#fff; filter:brightness(1.08); }
+        /* Semua Koleksi: panel kertas bergaris putus emas, lebih terlihat */
+        #koleksi::before { inset:-1.4rem -1.4rem -1.2rem; border-radius:1.8rem; border:1.5px dashed rgba(184,147,90,.55); background:linear-gradient(180deg, rgba(241,232,216,.95), rgba(250,246,238,.35) 70%); }
+
+        /* ===== Ronde 3: interaksi agar pengunjung betah ===== */
+        .pp-progress { position:fixed; top:0; left:0; right:0; height:3px; z-index:1060; transform-origin:left; transform:scaleX(0); background:linear-gradient(90deg, var(--pp-gold-d), var(--pp-gold), #f0d9a6); box-shadow:0 0 10px rgba(184,147,90,.7); pointer-events:none; }
+        .pp-top { position:fixed; left:1.1rem; bottom:1.1rem; z-index:1040; width:50px; height:50px; padding:0; border:0; border-radius:50%; background:var(--pp-forest); color:#e8c98f; display:grid; place-items:center; font-size:1.2rem;
+            box-shadow:0 10px 24px -8px rgba(31,58,44,.6); opacity:0; translate:0 18px; pointer-events:none; transition:opacity .3s ease, translate .4s cubic-bezier(.22,1,.36,1), background-color .2s; }
+        .pp-top.show { opacity:1; translate:0 0; pointer-events:auto; }
+        .pp-top:hover { background:var(--pp-forest-2); }
+        .pp-top:hover i { animation:pp-nudge .7s ease-in-out infinite; }
+        .pp-top svg { position:absolute; inset:0; width:100%; height:100%; rotate:-90deg; }
+        .pp-top circle { fill:none; stroke-width:2.5; }
+        .pp-top .trk { stroke:rgba(255,255,255,.14); } .pp-top .bar { stroke:var(--pp-gold); stroke-linecap:round; stroke-dasharray:144.5; stroke-dashoffset:144.5; }
+        @keyframes pp-nudge { 50% { translate:0 -4px; } }
+        /* sorotan cahaya mengikuti kursor di hero */
+        .pp-spot { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .4s; background:radial-gradient(360px circle at var(--mx,70%) var(--my,30%), rgba(255,255,255,.6), transparent 62%); }
+        .pp-hero:hover .pp-spot { opacity:1; }
+        /* kutipan berganti */
+        .pp-quote { position:relative; overflow:hidden; text-align:center; padding:2.4rem 1.5rem 1.8rem; border-radius:1.5rem; background:linear-gradient(180deg, #fffdf8, #f7efdd); border:1px solid var(--pp-line); box-shadow:0 18px 36px -26px rgba(42,38,32,.4); }
+        .pp-quote-mark { position:absolute; left:50%; top:-.6rem; translate:-50% 0; font-size:5.5rem; line-height:1; color:rgba(184,147,90,.28); pointer-events:none; }
+        .pp-quote-stage { position:relative; z-index:1; max-width:40rem; margin:.7rem auto 0; min-height:7.2rem; display:flex; flex-direction:column; justify-content:center; transition:opacity .45s ease, translate .45s ease; }
+        .pp-quote-stage.is-out { opacity:0; translate:0 10px; }
+        .pp-quote-text { font-family:var(--pp-serif); font-style:italic; font-size:clamp(1.25rem,2.6vw,1.75rem); line-height:1.4; color:var(--pp-forest); margin:0 0 .6rem; }
+        .pp-quote-src { font-size:.72rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--pp-gold-d); }
+        .pp-quote-dots { display:flex; justify-content:center; gap:.5rem; margin-top:1.1rem; }
+        .pp-quote-dots button { width:9px; height:9px; padding:0; border:0; border-radius:999px; background:#d9ccb0; transition:width .35s, background-color .3s; }
+        .pp-quote-dots button.on { width:28px; background:var(--pp-gold-d); }
+        @media (prefers-reduced-motion: reduce) { .pp-top, .pp-quote-stage, .pp-spot { transition:none !important; } }
     </style>
 </head>
 <body>
@@ -448,7 +561,7 @@ body.pp-leaving { opacity:0; }
     root.classList.add('js');
 
     // Muncul bertahap saat di-scroll
-    var targets = Array.prototype.slice.call(document.querySelectorAll('.pp-features .col-6, .pp-section-title, .pp-eyebrow, .pp-search, .pagination'));
+    var targets = Array.prototype.slice.call(document.querySelectorAll('.pp-features .row > div, .pp-section-title, .pp-eyebrow, .pp-search, .pagination'));
     // kartu buku: yang dianimasikan kolom pembungkusnya, supaya efek hover kartu tidak terganggu
     document.querySelectorAll('.pp-book').forEach(function (b) { if (b.parentElement) targets.push(b.parentElement); });
     targets.forEach(function (el) {
@@ -497,6 +610,29 @@ body.pp-leaving { opacity:0; }
         setTimeout(function () { requestAnimationFrame(tick); }, 500);
     });
 })();</script>
+<div class="pp-progress" id="ppProgress" aria-hidden="true"></div>
+<button type="button" class="pp-top d-print-none" id="ppTop" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 50 50" aria-hidden="true"><circle class="trk" cx="25" cy="25" r="23"/><circle class="bar" id="ppTopBar" cx="25" cy="25" r="23"/></svg>
+    <i class="bi bi-arrow-up"></i>
+</button>
+<script>
+(function () {
+    var bar = document.getElementById('ppProgress'), top = document.getElementById('ppTop'), ring = document.getElementById('ppTopBar');
+    var ticking = false, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function update() {
+        var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+        var p = max > 0 ? Math.min(h.scrollTop / max, 1) : 0;
+        bar.style.transform = 'scaleX(' + p + ')';
+        ring.style.strokeDashoffset = 144.5 * (1 - p);
+        top.classList.toggle('show', h.scrollTop > 400);
+        ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    update();
+})();
+</script>
 @stack('scripts')
 </body>
 </html>

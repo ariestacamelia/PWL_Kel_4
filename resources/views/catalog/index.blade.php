@@ -3,23 +3,29 @@
 @section('content')
 <section class="pp-hero">
     <div class="pp-hero-deco"></div>
+    <span class="pp-float-ico i1" aria-hidden="true"><i class="bi bi-stars"></i></span>
+    <span class="pp-float-ico i2" aria-hidden="true"><i class="bi bi-book"></i></span>
+    <span class="pp-float-ico i3" aria-hidden="true"><i class="bi bi-feather"></i></span>
+    <div class="pp-spot" aria-hidden="true"></div>
+    <span class="pp-shape s1" aria-hidden="true"></span>
+    <span class="pp-shape s2" aria-hidden="true"></span>
     <div class="row align-items-center g-4 position-relative">
         <div class="col-md-6">
             <div class="pp-eyebrow">Temukan. Baca. Tumbuh.</div>
             <h1>Buku untuk setiap pikiran &amp; momen.</h1>
             <p class="lead mb-4">Bacaan favoritmu berikutnya hanya berjarak satu halaman. Jelajahi koleksi pilihan kami dan pesan dengan mudah.</p>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2 pp-hero-actions">
                 <a href="#koleksi" class="btn btn-pp-dark btn-pp-pill">Lihat Koleksi <i class="bi bi-arrow-right ms-1"></i></a>
                 @if($bestSellers->isNotEmpty())<a href="#terlaris" class="btn btn-pp-ghost btn-pp-pill">Buku Terlaris</a>@endif
+                <div class="pp-hero-seal"><div>Koleksi<br>Pilihan<small>Toko Buku</small></div></div>
             </div>
             @if($totalBooks > 0)<div class="mt-4 small text-muted"><i class="bi bi-stars" style="color:var(--pp-gold-d)"></i> <span class="pp-count" data-to="{{ $totalBooks }}">{{ $totalBooks }}</span> judul buku tersedia</div>@endif
         </div>
         <div class="col-md-6">
             <div class="pp-hero-stack">
                 @foreach($heroBooks as $hb)
-                    <img src="{{ $hb->cover_url }}" alt="{{ $hb->title }}">
+                    <a href="{{ route('catalog.show', $hb) }}" class="pp-hero-book" title="{{ $hb->title }}" aria-label="Lihat detail {{ $hb->title }}"><img src="{{ $hb->cover_url }}" alt="{{ $hb->title }}"></a>
                 @endforeach
-                <div class="pp-hero-seal"><div>Koleksi<br>Pilihan<small>Toko Buku</small></div></div>
             </div>
         </div>
     </div>
@@ -27,9 +33,9 @@
 
 <div class="pp-features">
     <div class="row g-3">
-        <div class="col-6 col-lg-3"><div class="pp-feature"><i class="bi bi-shop"></i><div><strong>Ambil di Toko</strong><span>Pesan online, ambil sendiri</span></div></div></div>
-        <div class="col-6 col-lg-3"><div class="pp-feature"><i class="bi bi-box-seam"></i><div><strong>Stok Terbarui</strong><span>Ketersediaan selalu akurat</span></div></div></div>
-        <div class="col-6 col-lg-3"><div class="pp-feature"><i class="bi bi-journal-richtext"></i><div><strong>Koleksi Lengkap</strong><span>Beragam kategori pilihan</span></div></div></div>
+        <div class="col-12 col-md-4"><div class="pp-feature"><i class="bi bi-shop"></i><div><strong>Ambil di Toko</strong><span>Pesan online, ambil sendiri</span></div></div></div>
+        <div class="col-12 col-md-4"><div class="pp-feature"><i class="bi bi-box-seam"></i><div><strong>Stok Terbarui</strong><span>Ketersediaan selalu akurat</span></div></div></div>
+        <div class="col-12 col-md-4"><div class="pp-feature"><i class="bi bi-journal-richtext"></i><div><strong>Koleksi Lengkap</strong><span>Beragam kategori pilihan</span></div></div></div>
     </div>
 </div>
 
@@ -70,7 +76,33 @@
 </section>
 @endif
 
+<section class="pp-quote mt-5" aria-label="Kutipan">
+    <i class="bi bi-quote pp-quote-mark" aria-hidden="true"></i>
+    <div class="pp-eyebrow">Jeda Sejenak</div>
+    <div class="pp-quote-stage" id="ppQuoteStage" aria-live="polite">
+        <p class="pp-quote-text" id="ppQuoteText">Buku adalah jendela dunia.</p>
+        <span class="pp-quote-src" id="ppQuoteSrc">Pepatah</span>
+    </div>
+    <div class="pp-quote-dots" id="ppQuoteDots"></div>
+</section>
+
+<section class="pp-cta mt-5">
+    <i class="bi bi-book-half pp-cta-ico" aria-hidden="true"></i>
+    <div>
+        <div class="pp-eyebrow">Butuh bantuan?</div>
+        <h2>Belum menemukan buku yang kamu cari?</h2>
+        <p>Tanyakan stok atau judul lain langsung ke tim kami, kami bantu carikan.</p>
+    </div>
+    <button type="button" class="btn btn-pp-gold btn-pp-pill" data-chat-toggle><i class="bi bi-chat-dots-fill me-2"></i>Hubungi Kami</button>
+</section>
+
+<div class="pp-divider" aria-hidden="true"><i class="bi bi-diamond-fill"></i><i class="bi bi-book-half"></i><i class="bi bi-diamond-fill"></i></div>
+
 <section id="koleksi" class="mt-5" style="scroll-margin-top:5rem">
+    <div class="text-center mb-4">
+        <div class="pp-eyebrow">Katalog</div>
+        <h2 class="pp-section-title d-inline-block">Semua Koleksi</h2>
+    </div>
     <div class="pp-search mb-4">
         <form class="row g-2" method="GET" action="{{ route('catalog.index') }}#koleksi">
             <div class="col-md-6"><input name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari judul, penulis, atau kode..."></div>
@@ -107,6 +139,50 @@
 
 @push('scripts')
 @include('partials.wishlist-script')
+<script>
+    // Kutipan berganti otomatis (berhenti saat disorot kursor)
+    (function () {
+        var data = [
+            ['Buku adalah jendela dunia.', 'Pepatah'],
+            ['Sedikit demi sedikit, lama-lama menjadi bukit. Halaman demi halaman, lama-lama menjadi pintar.', 'Pepatah'],
+            ['Tak kenal maka tak sayang, tak baca maka tak paham.', 'Plesetan pepatah'],
+            ['Satu buku baru bisa jadi awal cerita barumu.', 'Kata kami'],
+            ['Temukan. Baca. Tumbuh.', 'Semboyan toko']
+        ];
+        var stage = document.getElementById('ppQuoteStage'), text = document.getElementById('ppQuoteText'),
+            src = document.getElementById('ppQuoteSrc'), dots = document.getElementById('ppQuoteDots');
+        if (!stage) return;
+        var i = 0, timer = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        data.forEach(function (_, n) {
+            var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Kutipan ' + (n + 1));
+            b.addEventListener('click', function () { show(n); restart(); }); dots.appendChild(b);
+        });
+        function paint() { Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === i); }); }
+        function show(n) {
+            stage.classList.add('is-out');
+            setTimeout(function () { i = n; text.textContent = data[i][0]; src.textContent = data[i][1]; paint(); stage.classList.remove('is-out'); }, reduce ? 0 : 420);
+        }
+        function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function () { show((i + 1) % data.length); }, 6500); }
+        stage.parentElement.addEventListener('mouseenter', function () { clearInterval(timer); });
+        stage.parentElement.addEventListener('mouseleave', restart);
+        text.textContent = data[0][0]; src.textContent = data[0][1]; paint(); restart();
+    })();
+
+    // Cahaya mengikuti kursor di hero
+    (function () {
+        var hero = document.querySelector('.pp-hero'); if (!hero) return;
+        var raf = null;
+        hero.addEventListener('mousemove', function (e) {
+            if (raf) return;
+            raf = requestAnimationFrame(function () {
+                var r = hero.getBoundingClientRect();
+                hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+                raf = null;
+            });
+        });
+    })();
+</script>
 <script>
     document.querySelectorAll('a[href^="#"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
