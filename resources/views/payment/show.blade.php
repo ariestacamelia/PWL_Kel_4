@@ -11,7 +11,7 @@
        target="_blank"
        rel="noopener noreferrer"
        class="btn btn-outline-primary w-100 mb-2">
-        <i class="bi bi-bank"></i> Buka Simulator Pembayaran
+        <i class="bi bi-bank"></i> Pembayaran ke Bank(Virtual Account)
     </a>
     @endif
     <a href="{{ route('payment.check', $trx) }}" class="btn btn-outline-secondary w-100">Saya sudah membayar — cek status</a>
