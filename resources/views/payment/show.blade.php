@@ -6,6 +6,14 @@
     <p class="text-muted mb-1">No. Invoice</p><div class="fw-bold mb-3">{{ $trx->invoice_no }}</div>
     <p class="text-muted mb-1">Total yang harus dibayar</p><div class="display-6 fw-bold text-primary mb-3">@rp($trx->total)</div>
     <button id="pay-button" class="btn btn-success btn-lg w-100 mb-2"><i class="bi bi-wallet2"></i> Bayar Sekarang</button>
+    @if($isConfigured && !config('midtrans.is_production'))
+    <a href="https://simulator.sandbox.midtrans.com/bca/va/index"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn btn-outline-primary w-100 mb-2">
+        <i class="bi bi-bank"></i> Buka Simulator Pembayaran
+    </a>
+    @endif
     <a href="{{ route('payment.check', $trx) }}" class="btn btn-outline-secondary w-100">Saya sudah membayar — cek status</a>
     <p class="small text-muted mt-3 mb-0">Mode sandbox: pembayaran non-tunai melalui Transfer Bank (Virtual Account) Payment Gateway.</p>
 </div></div></div></div>
