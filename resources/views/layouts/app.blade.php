@@ -77,10 +77,20 @@
         .stat-icon { font-size:1.9rem; opacity:.85; }
         .table { --bs-table-bg:transparent; --bs-table-hover-bg:rgba(184,147,90,.07); --bs-table-border-color:var(--pp-line); }
         .table thead th { background:var(--pp-sand); color:var(--pp-forest); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; border-bottom:0; padding-top:.8rem; padding-bottom:.8rem; white-space:nowrap; }
+
+        /* Judul & isi kolom di tengah (semua tabel) */
+        .table thead th { text-align:center !important; vertical-align:middle; }
+        .table tbody td { text-align:center !important; vertical-align:middle; }
+
+        /* Tabel transaksi: kolom sama lebar, isi di tengah */
+        .pp-trx-table { table-layout:fixed; width:100%; min-width:760px; }
+        .pp-trx-table th,
+        .pp-trx-table td { text-align:center !important; vertical-align:middle; }
+        .pp-trx-table td { overflow:hidden; text-overflow:ellipsis; }
+
         .card > .table-responsive > .table thead th:first-child { border-top-left-radius:1rem; } .card > .table-responsive > .table thead th:last-child { border-top-right-radius:1rem; } .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
         .card > .table-responsive { overflow-x:auto; }
-        .table tfoot th { border-top:2px solid var(--pp-line); }
-        .form-control, .form-select { border-radius:.7rem; border-color:var(--pp-line); background-color:#fff; padding-top:.55rem; padding-bottom:.55rem; }
+        .table tfoot th { border-top:2px solid var(--pp-line); }        .form-control, .form-select { border-radius:.7rem; border-color:var(--pp-line); background-color:#fff; padding-top:.55rem; padding-bottom:.55rem; }
         .form-control-sm, .form-select-sm { padding-top:.3rem; padding-bottom:.3rem; border-radius:.55rem; }
         .form-control:focus, .form-select:focus { border-color:var(--pp-gold); box-shadow:0 0 0 .22rem rgba(184,147,90,.2); }
         .form-label { font-weight:600; font-size:.85rem; color:var(--pp-forest); }
