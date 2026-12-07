@@ -77,7 +77,7 @@
         .stat-icon { font-size:1.9rem; opacity:.85; }
         .table { --bs-table-bg:transparent; --bs-table-hover-bg:rgba(184,147,90,.07); --bs-table-border-color:var(--pp-line); }
         .table thead th { background:var(--pp-sand); color:var(--pp-forest); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; border-bottom:0; padding-top:.8rem; padding-bottom:.8rem; white-space:nowrap; }
-        .card > .table-responsive > .table thead th:first-child, .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
+        .card > .table-responsive > .table thead th:first-child { border-top-left-radius:1rem; } .card > .table-responsive > .table thead th:last-child { border-top-right-radius:1rem; } .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
         .card > .table-responsive { overflow-x:auto; }
         .table tfoot th { border-top:2px solid var(--pp-line); }
         .form-control, .form-select { border-radius:.7rem; border-color:var(--pp-line); background-color:#fff; padding-top:.55rem; padding-bottom:.55rem; }
@@ -527,34 +527,6 @@ body.pp-leaving { opacity:0; }
         @media (max-width:380px) { .pp-hero h1 { font-size:1.85rem; } .pp-brand-name { font-size:1.05rem; } }
         /* tanpa mouse (HP): hover tidak menahan efek "tersangkut" */
         @media (hover:none) { .pp-book:hover, .pp-step:hover, .pp-recent-item:hover { transform:none; } }
-
-        /* ===== Katalog & paginasi ===== */
-        /* penjaga: ikon SVG di paginasi tidak boleh membesar */
-        nav[role="navigation"] svg, .pagination svg { width:1.1rem; height:1.1rem; }
-        .pagination { justify-content:center; }
-        .page-link { color:var(--pp-forest); }
-        .page-item.active .page-link { background:var(--pp-forest); border-color:var(--pp-forest); color:#fff; }
-        .pp-nav-center .nav-link.active { color:var(--pp-forest); font-weight:700; }
-        .pp-nav-center .nav-link.active::after { transform:scaleX(1); }
-        .pp-cat-hero { position:relative; overflow:hidden; padding:1.8rem 1.8rem 1.6rem; margin-bottom:1.3rem; border-radius:1.5rem; border:1px solid #e3d3ae; background:radial-gradient(420px 220px at 95% 0%, rgba(184,147,90,.35), transparent 70%), linear-gradient(135deg, #f6ecd6, #efe0bd 70%, #e8d6ae); }
-        .pp-cat-hero::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(156,122,69,.16) 1px, transparent 1.2px); background-size:20px 20px; mask-image:linear-gradient(110deg, #000, transparent 70%); -webkit-mask-image:linear-gradient(110deg, #000, transparent 70%); pointer-events:none; }
-        .pp-cat-hero > * { position:relative; }
-        .pp-crumb { display:flex; align-items:center; gap:.5rem; font-size:.8rem; color:var(--pp-muted); margin-bottom:.9rem; }
-        .pp-crumb a { color:var(--pp-gold-d); text-decoration:none; font-weight:600; } .pp-crumb a:hover { text-decoration:underline; }
-        .pp-crumb i { font-size:.6rem; }
-        .pp-cat-title { font-size:clamp(1.7rem,4vw,2.5rem); margin:.2rem 0 .4rem; }
-        .pp-cat-sub { margin:0; max-width:40rem; color:#5d5548; }
-        .pp-chips { display:flex; gap:.5rem; overflow-x:auto; padding:.2rem .1rem .8rem; scrollbar-width:thin; scrollbar-color:var(--pp-gold) transparent; }
-        .pp-chip { flex:0 0 auto; display:inline-flex; align-items:center; gap:.45rem; padding:.45rem .95rem; border-radius:999px; background:var(--pp-paper); border:1px solid var(--pp-line); color:var(--pp-forest); font-size:.86rem; font-weight:600; text-decoration:none; transition:transform .2s, background-color .2s, color .2s, border-color .2s; }
-        .pp-chip small { padding:.05rem .45rem; border-radius:999px; background:var(--pp-sand); font-size:.72rem; color:var(--pp-gold-d); }
-        .pp-chip:hover { transform:translateY(-2px); border-color:var(--pp-gold); }
-        .pp-chip.on { background:var(--pp-forest); color:#fff; border-color:var(--pp-forest); }
-        .pp-chip.on small { background:rgba(255,255,255,.18); color:#f0d9a6; }
-        .pp-result-info { margin:.3rem 0 1rem; font-size:.88rem; color:var(--pp-muted); }
-        .pp-empty { text-align:center; padding:3rem 1rem; border-radius:1.3rem; background:var(--pp-paper); border:1px dashed rgba(184,147,90,.6); }
-        .pp-empty i { font-size:2.6rem; color:var(--pp-gold-d); }
-        .pp-empty h3 { margin:.5rem 0 .2rem; font-size:1.3rem; } .pp-empty p { color:var(--pp-muted); }
-        @media (max-width:767.98px) { .pp-cat-hero { padding:1.3rem 1.1rem; border-radius:1.2rem; } }
     </style>
 </head>
 <body>
@@ -576,18 +548,16 @@ body.pp-leaving { opacity:0; }
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.index') }}">Laporan</a></li>
                 @endif
                 @if($u?->isKasir())
-                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.pos') }}">Transaksi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.pos') }}">Pesanan Offline</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.orders') }}">Pesanan Online @include('partials.nav-badge', ['n' => $navBadges['pesanan']])</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
                 @endif
                 @if($u?->isPembeli())
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('catalog.index') ? 'active' : '' }}" href="{{ route('catalog.index') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('catalog.all', 'catalog.show') ? 'active' : '' }}" href="{{ route('catalog.all') }}">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('pembeli.dashboard') }}">Dashboard @include('partials.nav-badge', ['n' => $navBadges['dashboard']])</a></li>
                 @endif
                 @guest
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('catalog.index') ? 'active' : '' }}" href="{{ route('catalog.index') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('catalog.all', 'catalog.show') ? 'active' : '' }}" href="{{ route('catalog.all') }}">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('catalog.index') }}">Katalog</a></li>
                 @endguest
             </ul>
             <ul class="navbar-nav align-items-lg-center mb-2 mb-lg-0">
@@ -640,8 +610,7 @@ body.pp-leaving { opacity:0; }
             <div class="col-6 col-lg-3 offset-lg-1">
                 <h6>Jelajahi</h6>
                 <ul>
-                    <li><a href="{{ route('catalog.index') }}">Beranda</a></li>
-                    <li><a href="{{ route('catalog.all') }}">Katalog Buku</a></li>
+                    <li><a href="{{ route('catalog.index') }}">Katalog Buku</a></li>
                     <li><a href="https://maps.app.goo.gl/aS5Vuux5ib92JKfQ7?g_st=ic" target="_blank" rel="noopener">Lokasi Kami</a></li>
                     @guest
                         <li><a href="{{ route('login') }}">Masuk</a></li>
