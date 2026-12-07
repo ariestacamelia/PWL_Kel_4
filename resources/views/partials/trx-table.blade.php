@@ -5,7 +5,7 @@
                 <th>Invoice</th>
                 <th>Tanggal</th>
                 <th>Pelanggan</th>
-                <th class="text-end">Total</th>
+                <th class="text-center">Total</th>
                 <th>Status</th>
                 <th class="text-center">Aksi</th>
             </tr>
@@ -20,7 +20,7 @@
 
                     <td>{{ $t->buyer->name ?? $t->customer_name ?? '-' }}</td>
 
-                    <td class="text-end">@rp($t->total)</td>
+                    <td class="text-center">@rp($t->total)</td>
 
                     <td>
                         @include('partials.status-badge', ['trx' => $t])
