@@ -728,6 +728,37 @@ body.pp-leaving { opacity:0; }
     update();
 })();
 </script>
+<script>
+(function () {
+    var scrollKey = 'pp_scroll_' + location.pathname;
+
+    function saveScroll() {
+        sessionStorage.setItem(scrollKey, String(window.scrollY || window.pageYOffset || 0));
+    }
+
+    function restoreScroll() {
+        var saved = sessionStorage.getItem(scrollKey);
+        if (saved === null) return;
+        sessionStorage.removeItem(scrollKey);
+        var y = parseInt(saved, 10);
+        if (Number.isNaN(y) || y <= 0) return;
+
+        var html = document.documentElement;
+        var prevBehavior = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+        requestAnimationFrame(function () {
+            window.scrollTo(0, y);
+            html.style.scrollBehavior = prevBehavior || '';
+        });
+    }
+
+    document.addEventListener('submit', saveScroll, true);
+    window.addEventListener('DOMContentLoaded', restoreScroll);
+    window.addEventListener('pageshow', restoreScroll);
+})();
+</script>
+@stack('scripts')
 @stack('scripts')
 </body>
 </html>
