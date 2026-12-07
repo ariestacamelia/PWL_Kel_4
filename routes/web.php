@@ -54,6 +54,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
     Route::get('/laporan/excel', [Admin\ReportController::class, 'excel'])->name('reports.excel');
     Route::get('/laporan/pdf', [Admin\ReportController::class, 'pdf'])->name('reports.pdf');
+    Route::delete('/laporan/{transaction}', [Admin\ReportController::class, 'destroy'])->name('reports.destroy');
 });
 
 // ---------- Kasir ----------

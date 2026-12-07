@@ -8,6 +8,8 @@ use App\Models\Transaction;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
@@ -54,6 +56,25 @@ class ReportController extends Controller
         ])->setPaper('a4', 'landscape');
 
         return $pdf->download('laporan-penjualan-'.$from->format('Ymd').'-'.$to->format('Ymd').'.pdf');
+    }
+
+    /** Admin menghapus riwayat invoice. Item transaksi ikut terhapus (cascade). */
+    public function destroy(Request $request, Transaction $transaction)
+    {
+        $invoice = $transaction->invoice_no;
+        $status = $transaction->payment_status;
+
+        DB::transaction(function () use ($transaction) {
+            // Transaksi yang masih pending sudah memotong stok: kembalikan dulu agar stok tidak hilang.
+            if ($transaction->payment_status === 'pending') {
+                $transaction->markFailed();
+            }
+            $transaction->delete();
+        });
+
+        Log::info('Admin menghapus invoice', ['invoice' => $invoice, 'status' => $status, 'admin_id' => $request->user()->id]);
+
+        return back()->with('success', "Invoice {$invoice} berhasil dihapus.");
     }
 
     private function filters(Request $request): array

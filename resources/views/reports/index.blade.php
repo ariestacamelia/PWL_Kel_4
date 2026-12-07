@@ -13,8 +13,8 @@
                 @foreach(['paid'=>'Lunas','pending'=>'Pending','failed'=>'Gagal','expired'=>'Kedaluwarsa'] as $k=>$v)<option value="{{ $k }}" @selected($status===$k)>{{ $v }}</option>@endforeach</select></div>
         <div class="col-auto"><button class="btn btn-primary"><i class="bi bi-funnel"></i> Tampilkan</button></div>
         <div class="col-auto ms-auto">
-            <a class="btn btn-success" href="{{ route('admin.reports.excel', request()->query()) }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-excel"></i> Excel</a>
-            <a class="btn btn-danger" href="{{ route('admin.reports.pdf', request()->query()) }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
+            <a class="btn btn-success" href="{{ route('admin.reports.excel', request()->query()) }}"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+            <a class="btn btn-danger" href="{{ route('admin.reports.pdf', request()->query()) }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
         </div>
     </form>
 </div></div>
@@ -31,13 +31,14 @@
 <div class="card"><div class="card-body">
     <h6>Daftar Transaksi ({{ $from->format('d/m/Y') }} – {{ $to->format('d/m/Y') }})</h6>
     <div class="table-responsive"><table class="table table-sm table-hover align-middle">
-        <thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status Bayar</th><th class="text-end">Total</th></tr></thead><tbody>
+        <thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status Bayar</th><th class="text-end">Total</th><th class="text-end">Aksi</th></tr></thead><tbody>
         @forelse($transactions as $t)
             <tr><td><a href="{{ route('nota.show', $t) }}">{{ $t->invoice_no }}</a></td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td>
                 <td>{{ $t->buyer->name ?? $t->customer_name ?? '-' }}</td><td>{{ $t->cashier->name ?? '-' }}</td>
                 <td>{{ $t->payment_method === 'cash' ? 'Tunai' : 'Transfer' }}</td>
-                <td>@include('partials.status-badge', ['trx' => $t])</td><td class="text-end">@rp($t->total)</td></tr>
-        @empty <tr><td colspan="7" class="text-center text-muted">Tidak ada data pada rentang ini.</td></tr> @endforelse
+                <td>@include('partials.status-badge', ['trx' => $t])</td><td class="text-end">@rp($t->total)</td>
+                <td class="text-end text-nowrap">@include('partials.admin-delete-invoice', ['t' => $t])</td></tr>
+        @empty <tr><td colspan="8" class="text-center text-muted">Tidak ada data pada rentang ini.</td></tr> @endforelse
         </tbody></table></div>
     {{ $transactions->links() }}
 </div></div>
