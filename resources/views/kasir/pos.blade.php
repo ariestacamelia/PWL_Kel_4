@@ -1,7 +1,7 @@
 @extends('layouts.app')
-@section('title', 'Transaksi Penjualan')
+@section('title', 'Pesanan Offline')
 @section('content')
-<h4 class="mb-3"><i class="bi bi-cash-register"></i> Transaksi Penjualan</h4>
+<h4 class="mb-3"><i class="bi bi-cash-register"></i> Pesanan Offline</h4>
 <div class="row g-3">
     <div class="col-lg-7">
         <div class="card"><div class="card-body">
