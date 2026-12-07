@@ -70,6 +70,94 @@ class MidtransService
         return $res->json('token');
     }
 
+
+
+    
+    /**
+     * Membuat pembayaran Virtual Account untuk transaksi kasir.
+     */
+    public function createVirtualAccount(Transaction $trx, string $bank): array
+    {
+        if (! $this->isConfigured()) {
+            throw new RuntimeException('Kunci Midtrans belum dikonfigurasi pada file .env.');
+        }
+
+        $bank = strtolower($bank);
+
+        $allowedBanks = ['bca', 'bni', 'bri', 'permata', 'mandiri'];
+
+        if (! in_array($bank, $allowedBanks, true)) {
+            throw new RuntimeException('Bank yang dipilih tidak didukung.');
+        }
+
+        $trx->loadMissing('items');
+
+        $payload = [
+            'transaction_details' => [
+                'order_id' => $trx->invoice_no,
+                'gross_amount' => (int) $trx->total,
+            ],
+            'customer_details' => [
+                'first_name' => $trx->customer_name ?: 'Pelanggan Offline',
+            ],
+            'item_details' => $trx->items->map(fn ($item) => [
+                'id' => (string) ($item->book_id ?? $item->id),
+                'price' => (int) $item->price,
+                'quantity' => (int) $item->qty,
+                'name' => mb_substr($item->title, 0, 50),
+            ])->values()->all(),
+        ];
+
+        if ($bank === 'mandiri') {
+            $payload['payment_type'] = 'echannel';
+            $payload['echannel'] = [
+                'bill_info1' => 'Pembayaran Buku',
+                'bill_info2' => $trx->invoice_no,
+            ];
+        } else {
+            $payload['payment_type'] = 'bank_transfer';
+            $payload['bank_transfer'] = [
+                'bank' => $bank,
+            ];
+        }
+
+        $response = Http::withBasicAuth(
+            (string) config('midtrans.server_key'),
+            ''
+        )
+            ->timeout(20)
+            ->acceptJson()
+            ->asJson()
+            ->post(config('midtrans.api_url').'/v2/charge', $payload);
+
+        $result = $response->json() ?? [];
+
+        if ($response->failed() || empty($result['transaction_status'])) {
+            $message = $result['status_message'] ?? $response->body();
+
+            throw new RuntimeException(
+                'Gagal membuat Virtual Account: '.$message
+            );
+        }
+
+        $vaNumber = $result['va_numbers'][0]['va_number']
+            ?? $result['permata_va_number']
+            ?? null;
+
+        $trx->update([
+            'payment_bank' => $bank,
+            'va_number' => $vaNumber,
+            'bill_key' => $result['bill_key'] ?? null,
+            'biller_code' => $result['biller_code'] ?? null,
+            'payment_detail' => strtoupper($bank) === 'MANDIRI'
+                ? 'Virtual Account MANDIRI'
+                : 'Virtual Account '.strtoupper($bank),
+        ]);
+
+        return $result;
+    }
+
+
     public function status(string $orderId): array
     {
         if (! $this->isConfigured()) {

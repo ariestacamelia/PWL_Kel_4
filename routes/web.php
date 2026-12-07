@@ -64,6 +64,8 @@ Route::middleware(['auth', 'role:kasir'])->prefix('kasir')->name('kasir.')->grou
     Route::put('/transaksi/{book}', [Kasir\PosController::class, 'update'])->name('pos.update');
     Route::delete('/transaksi/{book}', [Kasir\PosController::class, 'remove'])->name('pos.remove');
     Route::post('/transaksi/bayar', [Kasir\PosController::class, 'checkout'])->name('pos.checkout');
+    Route::get('/transaksi/{transaction}/virtual-account', [Kasir\PosController::class, 'virtualAccount'])->name('pos.va');
+    Route::post('/transaksi/{transaction}/cek-pembayaran', [Kasir\PosController::class, 'checkVirtualAccount'])->name('pos.va.check');
     Route::get('/riwayat', [Kasir\PosController::class, 'history'])->name('history');
     Route::delete('/riwayat/{transaction}', [Kasir\PosController::class, 'destroyTransaction'])->name('history.destroy');
     Route::get('/pesanan', [Kasir\PosController::class, 'orders'])->name('orders');

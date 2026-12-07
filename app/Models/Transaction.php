@@ -11,7 +11,7 @@ class Transaction extends Model
 {
     protected $fillable = [
         'invoice_no', 'user_id', 'cashier_id', 'channel', 'customer_name', 'total',
-        'paid_amount', 'change_amount', 'payment_method', 'payment_detail',
+        'paid_amount', 'change_amount', 'payment_method', 'payment_detail', 'payment_bank', 'va_number', 'bill_key', 'biller_code',
         'payment_status', 'order_status', 'pickup_method', 'note', 'snap_token', 'paid_at',
         'created_at', 'updated_at',
     ];

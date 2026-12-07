@@ -45,10 +45,37 @@
                         <input type="radio" class="btn-check" name="payment_method" id="m_cash" value="cash" checked><label class="btn btn-outline-primary btn-sm" for="m_cash">Tunai</label>
                         <input type="radio" class="btn-check" name="payment_method" id="m_gw" value="midtrans"><label class="btn btn-outline-primary btn-sm" for="m_gw">Transfer</label>
                     </div></div>
+                
                 <div id="cashBox">
-                    <div class="mb-2"><label class="form-label small">Uang diterima (Rp)</label><input type="number" min="0" name="paid_amount" id="paid" class="form-control" value="{{ old('paid_amount') }}"></div>
-                    <div class="d-flex justify-content-between mb-3"><span>Kembalian</span><strong id="change">Rp 0</strong></div>
+                    <div class="mb-2">
+                        <label class="form-label small">Uang diterima (Rp)</label>
+                        <input type="number" min="0" name="paid_amount" id="paid" class="form-control" value="{{ old('paid_amount') }}">
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Kembalian</span>
+                        <strong id="change">Rp 0</strong>
+                    </div>
                 </div>
+
+                <div id="transferBox" style="display:none">
+                    <div class="mb-2">
+                        <label class="form-label small">Pilih Bank Transfer</label>
+                        <select name="payment_bank" id="payment_bank" class="form-select">
+                            <option value="">-- Pilih Bank --</option>
+                            <option value="bca">BCA Virtual Account</option>
+                            <option value="bni">BNI Virtual Account</option>
+                            <option value="bri">BRI Virtual Account</option>
+                            <option value="permata">Permata Virtual Account</option>
+                            <option value="mandiri">Mandiri Bill Payment</option>
+                        </select>
+                    </div>
+
+                <small class="text-muted">
+                    Nomor Virtual Account akan dibuat otomatis oleh Midtrans.
+                </small>
+            </div>
+
                 <button class="btn btn-success w-100"><i class="bi bi-check2-circle"></i> Simpan Transaksi</button>
             </form>
             @endif
@@ -59,14 +86,45 @@
 @push('scripts')
 <script>
 const total = Number(document.getElementById('total').dataset.total);
-const paid = document.getElementById('paid'), change = document.getElementById('change'), cashBox = document.getElementById('cashBox');
+
+const paid = document.getElementById('paid');
+const change = document.getElementById('change');
+const cashBox = document.getElementById('cashBox');
+const transferBox = document.getElementById('transferBox');
+const bankSelect = document.getElementById('payment_bank');
+
 const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
-function calc() { if (!paid) return; const c = Number(paid.value || 0) - total; change.textContent = c >= 0 ? fmt(c) : 'Kurang ' + fmt(-c); change.className = c >= 0 ? 'text-success' : 'text-danger'; }
+
+function calc() {
+    if (!paid) return;
+
+    const c = Number(paid.value || 0) - total;
+
+    change.textContent = c >= 0
+        ? fmt(c)
+        : 'Kurang ' + fmt(-c);
+
+    change.className = c >= 0
+        ? 'text-success'
+        : 'text-danger';
+}
+
 paid?.addEventListener('input', calc);
-document.querySelectorAll('input[name=payment_method]').forEach(r => r.addEventListener('change', () => {
+
+function updatePaymentFields() {
     const cash = document.getElementById('m_cash').checked;
-    cashBox.style.display = cash ? '' : 'none'; paid.required = cash;
-}));
-if (paid) paid.required = true;
+
+    cashBox.style.display = cash ? '' : 'none';
+    transferBox.style.display = cash ? 'none' : '';
+
+    paid.required = cash;
+    bankSelect.required = !cash;
+}
+
+document.querySelectorAll('input[name=payment_method]')
+    .forEach(r => r.addEventListener('change', updatePaymentFields));
+
+updatePaymentFields();
+
 </script>
 @endpush
