@@ -48,6 +48,8 @@
         .pp-topbar i { color:var(--pp-gold); margin-right:.35rem; }
         .pp-nav { background:rgba(255,253,248,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--pp-line); padding:.7rem 0; position:sticky; top:0; z-index:1030; }
         .pp-brand { display:flex; align-items:center; gap:.65rem; text-decoration:none !important; }
+        .pp-brand-logo { height:46px; width:auto; display:block; }
+        .pp-footer .pp-brand-logo { filter:brightness(0) invert(1); opacity:.92; } /* logo putih di footer hijau gelap */
         .pp-brand-mark { width:38px; height:38px; border-radius:10px; background:var(--pp-forest); color:var(--pp-gold); display:grid; place-items:center; font-size:1.2rem; }
         .pp-brand-name { font-family:var(--pp-serif); font-weight:700; font-size:1.2rem; color:var(--pp-forest); line-height:1.05; display:block; }
         .pp-brand-sub { font-size:.6rem; letter-spacing:.22em; color:var(--pp-gold-d); text-transform:uppercase; display:block; margin-top:2px; }
@@ -566,7 +568,7 @@ body.pp-leaving { opacity:0; }
 <nav class="navbar navbar-expand-lg navbar-light pp-nav">
     <div class="container">
         <a class="navbar-brand pp-brand m-0" href="{{ route('catalog.index') }}">
-            <span class="pp-brand-mark"><i class="bi bi-book-half"></i></span>
+            <img src="{{ asset('logo.png') }}" class="pp-brand-logo" alt="Logo TB. Nusantara Ilmu">
             <span><span class="pp-brand-name">TB. Nusantara Ilmu</span><span class="pp-brand-sub">Toko Buku</span></span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
@@ -636,7 +638,7 @@ body.pp-leaving { opacity:0; }
         <div class="row g-4">
             <div class="col-lg-5">
                 <a class="pp-brand mb-3" href="{{ route('catalog.index') }}">
-                    <span class="pp-brand-mark"><i class="bi bi-book-half"></i></span>
+                    <img src="{{ asset('logo.png') }}" class="pp-brand-logo" alt="Logo TB. Nusantara Ilmu">
                     <span><span class="pp-brand-name">TB. Nusantara Ilmu</span><span class="pp-brand-sub">Toko Buku</span></span>
                 </a>
                 <p class="small mt-3 mb-0" style="max-width:24rem;color:#b9c2b6">Kami percaya buku punya kekuatan untuk mengubah hidup. Temukan bacaan favoritmu, dari cerita yang menghangatkan sampai ilmu yang membuka wawasan.</p>
