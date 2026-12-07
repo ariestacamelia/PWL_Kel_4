@@ -77,7 +77,7 @@
         .stat-icon { font-size:1.9rem; opacity:.85; }
         .table { --bs-table-bg:transparent; --bs-table-hover-bg:rgba(184,147,90,.07); --bs-table-border-color:var(--pp-line); }
         .table thead th { background:var(--pp-sand); color:var(--pp-forest); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; border-bottom:0; padding-top:.8rem; padding-bottom:.8rem; white-space:nowrap; }
-        .card > .table-responsive > .table thead th:first-child, .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
+        .card > .table-responsive > .table thead th:first-child { border-top-left-radius:1rem; } .card > .table-responsive > .table thead th:last-child { border-top-right-radius:1rem; } .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
         .card > .table-responsive { overflow-x:auto; }
         .table tfoot th { border-top:2px solid var(--pp-line); }
         .form-control, .form-select { border-radius:.7rem; border-color:var(--pp-line); background-color:#fff; padding-top:.55rem; padding-bottom:.55rem; }
