@@ -136,31 +136,11 @@
                     Lanjutkan Pembayaran
                 </a>
             @endif
-<<<<<<< HEAD
-            <tr><td colspan="3" class="text-end">Status pembayaran</td><td class="text-end">@include('partials.status-badge', ['trx' => $trx])</td></tr>
-            <tr><td colspan="3" class="text-end">Status pesanan</td><td class="text-end">{{ \App\Models\Transaction::ORDER_STATUSES[$trx->order_status] ?? $trx->order_status }}</td></tr>
-        </tfoot>
-    </table>
-    @if($trx->note)<p class="small text-muted">Catatan: {{ $trx->note }}</p>@endif
-    <p class="text-center small text-muted mb-0">Terima kasih telah berbelanja!</p>
-</div></div>
-<div class="d-flex gap-2 mt-3 d-print-none">
-    <button onclick="window.print()" class="btn btn-primary"><i class="bi bi-printer"></i> Cetak Nota</button>
-    @if($trx->payment_status === 'pending')<a href="{{ route('payment.show', $trx) }}" class="btn btn-warning">Lanjutkan Pembayaran</a>@endif
-    <a href="{{ auth()->user()->isPembeli() ? route('orders.history') : (auth()->user()->isAdmin() ? route('admin.reports.index') : route('kasir.pos')) }}" class="btn btn-light">Kembali</a>
-=======
-
-            @php
-                $backRoute = auth()->user()->isPembeli()
-                    ? route('pembeli.dashboard')
-                    : (auth()->user()->isAdmin() ? route('admin.reports.index') : route('kasir.pos'));
-            @endphp
-            <a href="{{ $backRoute }}" class="btn btn-light border">
+            <a href="{{ auth()->user()->isPembeli() ? route('orders.history') : (auth()->user()->isAdmin() ? route('admin.reports.index') : route('kasir.pos')) }}" class="btn btn-light">
                 Kembali
             </a>
         </div>
     </div>
->>>>>>> 7cd0e28fc7fefb64b3b817308d0bb1a4637ebac1
 </div>
 @endsection
 
