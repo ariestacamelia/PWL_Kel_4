@@ -1,6 +1,6 @@
 <div class="table-responsive">
-<table class="table table-sm table-hover align-middle mb-0">
-    <thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th class="text-end">Total</th><th>Status</th><th></th>Aksi</tr></thead>
+<table class="table table-sm table-hover align-middle mb-0 pp-trx-table">
+    <thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
     <tbody>
     @forelse($rows as $t)
         <tr>
