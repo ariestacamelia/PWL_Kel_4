@@ -130,10 +130,10 @@
 <section id="koleksi" class="mt-5" style="scroll-margin-top:5rem">
     <div class="text-center mb-4">
         <div class="pp-eyebrow">Katalog</div>
-        <h2 class="pp-section-title d-inline-block">Semua Koleksi</h2>
+        <h2 class="pp-section-title d-inline-block">Koleksi Terbaru</h2>
     </div>
     <div class="pp-search mb-4">
-        <form class="row g-2" method="GET" action="{{ route('catalog.index') }}#koleksi">
+        <form class="row g-2" method="GET" action="{{ route('catalog.all') }}">
             <div class="col-md-6"><input name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari judul, penulis, atau kode..."></div>
             <div class="col-md-4"><select name="category_id" class="form-select"><option value="">Semua kategori</option>
                 @foreach($categories as $c)<option value="{{ $c->id }}" @selected(request('category_id') == $c->id)>{{ $c->name }}</option>@endforeach</select></div>
@@ -142,33 +142,14 @@
     </div>
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
         @forelse($books as $b)
-        <div class="col"><div class="pp-book">
-            <div class="pp-cover-wrap">
-                <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
-                    <span class="pp-no">No. {{ $books->firstItem() + $loop->index }}</span>
-                    <img src="{{ $b->cover_url }}" class="book-cover" alt="{{ $b->title }}">
-                    @if($b->stock <= 0)<span class="pp-book-flag">Habis</span>@endif
-                    <span class="pp-tags">
-                        @if(in_array($b->id, $bestIds))<span class="pp-tag pp-tag-hot"><i class="bi bi-fire"></i> Terlaris</span>@endif
-                        @if(in_array($b->id, $newIds))<span class="pp-tag pp-tag-new"><i class="bi bi-stars"></i> Baru</span>@endif
-                    </span>
-                </a>
-                @include('partials.wishlist-star', ['book' => $b])
-            </div>
-            <div class="pp-book-cat">{{ $b->category->name }}</div>
-            <a href="{{ route('catalog.show', $b) }}" class="pp-book-title">{{ $b->title }}</a>
-            <div class="pp-book-author">{{ $b->author }}</div>
-            <div class="pp-book-foot">
-                <div class="pp-book-price">@rp($b->sell_price)</div>
-                <small class="pp-stock {{ $b->stock <= 0 ? 'text-danger' : ($b->stock <= 5 ? 'pp-stock-low' : 'text-success') }}">{{ $b->stock > 0 ? ($b->stock <= 5 ? 'Tinggal '.$b->stock : 'Stok: '.$b->stock) : 'Stok habis' }}</small>
-            </div>
-            @include('partials.quick-add', ['book' => $b])
-        </div></div>
+        @include('partials.book-card', ['b' => $b, 'no' => $loop->iteration])
         @empty
-            @if($isSearching)<div class="col-12"><div class="alert alert-info">Buku tidak ditemukan.</div></div>@endif
+            <div class="col-12"><div class="alert alert-info">Belum ada buku.</div></div>
         @endforelse
     </div>
-    <div class="mt-4">{{ $books->links() }}</div>
+    <div class="text-center mt-4">
+        <a href="{{ route('catalog.all') }}" class="btn btn-pp-dark btn-pp-pill px-4">Lihat Semua Buku <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
 </section>
 
 @push('scripts')

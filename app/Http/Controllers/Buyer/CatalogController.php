@@ -11,24 +11,57 @@ use Illuminate\Support\Facades\Storage;
 
 class CatalogController extends Controller
 {
+    /** Beranda: hero, buku terlaris, dan cuplikan koleksi terbaru. */
     public function index(Request $request)
     {
-        $isSearching = filled($request->q) || filled($request->category_id);
-
-        $books = Book::with('category')->search($request->q)
-            ->when($request->category_id, fn ($q, $c) => $q->where('category_id', $c))
-            ->orderBy('title')->paginate(12)->withQueryString()->fragment('koleksi');
+        // Tautan lama (pencarian / halaman ke-n) dialihkan ke halaman Katalog.
+        if (filled($request->q) || filled($request->category_id) || filled($request->page)) {
+            return redirect()->route('catalog.all', array_filter($request->only('q', 'category_id', 'page')));
+        }
 
         return view('catalog.index', [
-            'books' => $books,
-            'isSearching' => $isSearching,
+            'books' => Book::with('category')->latest()->orderBy('title')->limit(8)->get(),
+            'isSearching' => false,
             'categories' => Category::orderBy('name')->get(),
             'bestSellers' => $this->bestSellers(),
             'heroBooks' => Book::latest()->limit(3)->get(),
             'totalBooks' => Book::count(),
             'banners' => $this->banners(),
-            'wishedIds' => auth()->user()?->isPembeli() ? auth()->user()->wishlistBooks()->pluck('books.id')->all() : [],
+            'wishedIds' => $this->wishedIds(),
         ]);
+    }
+
+    /** Katalog: seluruh data buku dengan pencarian, filter kategori, urutan, dan paginasi. */
+    public function all(Request $request)
+    {
+        $sort = in_array($request->sort, ['terbaru', 'judul', 'judul_desc', 'termurah', 'termahal'], true) ? $request->sort : 'terbaru';
+
+        $books = Book::with('category')->search($request->q)
+            ->when($request->category_id, fn ($q, $c) => $q->where('category_id', $c))
+            ->when($request->boolean('tersedia'), fn ($q) => $q->where('stock', '>', 0))
+            ->when(true, fn ($q) => match ($sort) {
+                'judul' => $q->orderBy('title'),
+                'judul_desc' => $q->orderByDesc('title'),
+                'termurah' => $q->orderBy('sell_price')->orderBy('title'),
+                'termahal' => $q->orderByDesc('sell_price')->orderBy('title'),
+                default => $q->latest()->orderBy('title'),
+            })
+            ->paginate(12)->withQueryString();
+
+        return view('catalog.all', [
+            'books' => $books,
+            'sort' => $sort,
+            'categories' => Category::withCount('books')->orderBy('name')->get(),
+            'totalAll' => Book::count(),
+            'bestIds' => $this->bestSellers()->pluck('id')->all(),
+            'newIds' => Book::latest()->limit(3)->pluck('id')->all(),
+            'wishedIds' => $this->wishedIds(),
+        ]);
+    }
+
+    private function wishedIds(): array
+    {
+        return auth()->user()?->isPembeli() ? auth()->user()->wishlistBooks()->pluck('books.id')->all() : [];
     }
 
     public function show(Book $book)

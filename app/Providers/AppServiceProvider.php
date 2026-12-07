@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Book;
 use App\Models\Transaction;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\URL;
@@ -25,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Paginasi memakai tampilan Bootstrap 5 (bawaan Laravel memakai Tailwind sehingga panah SVG-nya membesar tanpa kontrol).
+        Paginator::useBootstrapFive();
+
         // Saat online (production) paksa semua URL memakai HTTPS agar tidak diblokir browser HP sebagai mixed content.
         if (app()->environment('production')) {
             URL::forceScheme('https');

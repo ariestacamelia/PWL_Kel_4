@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title', $book->title)
 @section('content')
-<a href="{{ route('catalog.index') }}" class="small text-decoration-none d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Kembali ke katalog</a>
+<a href="{{ route('catalog.all') }}" class="small text-decoration-none d-inline-block mb-3"><i class="bi bi-arrow-left"></i> Kembali ke katalog</a>
 <div class="card mb-5" style="border-radius:1.4rem"><div class="card-body p-4 p-lg-5"><div class="row g-4 g-lg-5">
     <div class="col-md-4 col-lg-3"><img src="{{ $book->cover_url }}" class="book-cover pp-detail-cover" alt=""></div>
     <div class="col-md-8 col-lg-9">

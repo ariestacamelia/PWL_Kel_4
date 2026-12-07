@@ -6,7 +6,7 @@
     <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Total pesanan</div><div class="fs-3 fw-bold">{{ $orderCount }}</div></div></div></div>
     <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted small">Belum dibayar</div><div class="fs-3 fw-bold">{{ $unpaid->count() }}</div></div></div></div>
     <div class="col-md-4"><div class="card bg-primary text-white"><div class="card-body d-flex justify-content-between align-items-center">
-        <span>Cari buku favoritmu</span><a href="{{ route('catalog.index') }}" class="btn btn-warning btn-sm">Buka Katalog</a></div></div></div>
+        <span>Cari buku favoritmu</span><a href="{{ route('catalog.all') }}" class="btn btn-warning btn-sm">Buka Katalog</a></div></div></div>
 </div>
 @if($unpaid->count())
     <div class="alert alert-warning">

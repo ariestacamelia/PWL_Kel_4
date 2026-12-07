@@ -15,6 +15,7 @@ use App\Http\Controllers\TransactionController;
 
 // ---------- Publik: katalog ----------
 Route::get('/', [Buyer\CatalogController::class, 'index'])->name('catalog.index');
+Route::get('/katalog', [Buyer\CatalogController::class, 'all'])->name('catalog.all');
 Route::get('/buku/{book}', [Buyer\CatalogController::class, 'show'])->name('catalog.show');
 Route::get('/sampul/{filename}', [Buyer\CatalogController::class, 'cover'])->name('book.cover')->where('filename', '[A-Za-z0-9._-]+');
 

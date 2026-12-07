@@ -4,7 +4,7 @@
 <div class="pp-eyebrow">Tersimpan</div>
 <h2 class="pp-section-title mb-3">Wishlist Saya</h2>
 @if($books->isEmpty())
-    <div class="alert alert-info">Wishlist masih kosong. Klik bintang pada buku di <a href="{{ route('catalog.index') }}">katalog</a> untuk menyimpannya di sini.</div>
+    <div class="alert alert-info">Wishlist masih kosong. Klik bintang pada buku di <a href="{{ route('catalog.all') }}">katalog</a> untuk menyimpannya di sini.</div>
 @else
 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4">
     @foreach($books as $b)
