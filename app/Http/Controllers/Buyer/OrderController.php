@@ -51,8 +51,12 @@ class OrderController extends Controller
 
     public function history(Request $request)
     {
+        $me = $request->user();
+
         return view('buyer.history', [
-            'orders' => $request->user()->transactions()->withCount('items')->latest()->paginate(10),
+            'orderCount' => $me->transactions()->count(),
+            'unpaid' => $me->transactions()->where('payment_status', 'pending')->get(),
+            'orders' => $me->transactions()->latest()->paginate(10),
         ]);
     }
 }

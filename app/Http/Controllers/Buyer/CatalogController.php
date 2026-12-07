@@ -20,7 +20,7 @@ class CatalogController extends Controller
         }
 
         return view('catalog.index', [
-            'books' => Book::with('category')->latest()->orderBy('title')->limit(8)->get(),
+            'books' => Book::with('category')->orderByRaw('CASE WHEN stock > 0 THEN 0 ELSE 1 END')->latest()->orderBy('title')->limit(8)->get(),
             'isSearching' => false,
             'categories' => Category::orderBy('name')->get(),
             'bestSellers' => $this->bestSellers(),
@@ -39,6 +39,7 @@ class CatalogController extends Controller
         $books = Book::with('category')->search($request->q)
             ->when($request->category_id, fn ($q, $c) => $q->where('category_id', $c))
             ->when($request->boolean('tersedia'), fn ($q) => $q->where('stock', '>', 0))
+            ->orderByRaw('CASE WHEN stock > 0 THEN 0 ELSE 1 END') // stok habis selalu paling bawah
             ->when(true, fn ($q) => match ($sort) {
                 'judul' => $q->orderBy('title'),
                 'judul_desc' => $q->orderByDesc('title'),

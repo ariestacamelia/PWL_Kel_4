@@ -1,5 +1,5 @@
 {{-- Kartu buku. Variabel: $b, $no, $bestIds, $newIds, $wishedIds --}}
-        <div class="col"><div class="pp-book">
+        <div class="col"><div class="pp-book {{ $b->stock <= 0 ? 'pp-book-soldout' : '' }}">
             <div class="pp-cover-wrap">
                 <a href="{{ route('catalog.show', $b) }}" class="pp-book-cover">
                     <span class="pp-no">No. {{ $no }}</span>
