@@ -8,7 +8,7 @@
                 <th>Pelanggan</th>
                 <th class="text-end">Total</th>
                 <th>Status</th>
-                <th></th>
+                <th class="text-center">Aksi</th>
             </tr>
         </thead>
         <tbody>
