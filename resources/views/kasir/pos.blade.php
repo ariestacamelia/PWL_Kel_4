@@ -9,17 +9,56 @@
                 <input name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari judul / kode buku..." autofocus>
                 <button class="btn btn-outline-primary"><i class="bi bi-search"></i> Cari</button>
             </form>
-            <div class="table-responsive"><table class="table table-sm align-middle">
-                <thead><tr><th>Kode</th><th>Judul</th><th class="text-end">Harga</th><th class="text-center">Stok</th><th style="width:170px"></th></tr></thead><tbody>
-                @forelse($books as $b)
-                    <tr><td>{{ $b->code }}</td><td>{{ $b->title }}</td><td class="text-end">@rp($b->sell_price)</td><td class="text-center">{{ $b->stock }}</td>
-                        <td><form method="POST" action="{{ route('kasir.pos.add') }}" class="d-flex gap-1">@csrf
-                            <input type="hidden" name="book_id" value="{{ $b->id }}">
-                            <input type="number" name="qty" value="1" min="1" max="{{ $b->stock }}" class="form-control form-control-sm">
-                            <button class="btn btn-sm btn-primary"><i class="bi bi-plus-lg"></i></button></form></td></tr>
-                @empty <tr><td colspan="5" class="text-center text-muted">Buku tidak ditemukan / stok habis.</td></tr> @endforelse
-                </tbody></table></div>
-        </div></div>
+                        <div class="table-responsive pos-books">
+                <table class="table table-sm table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width:90px">Kode</th>
+                            <th>Judul</th>
+                            <th class="text-end" style="width:130px">Harga</th>
+                            <th class="text-center" style="width:70px">Stok</th>
+                            <th style="width:150px"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @forelse($books as $b)
+                        <tr>
+                            <td class="text-nowrap text-muted small">{{ $b->code }}</td>
+                            <td class="book-title">{{ $b->title }}</td>
+                            <td class="text-end text-nowrap">@rp($b->sell_price)</td>
+                            <td class="text-center">{{ $b->stock }}</td>
+                            <td>
+                                <form method="POST" action="{{ route('kasir.pos.add') }}" class="d-flex gap-1 justify-content-end">
+                                    @csrf
+                                    <input type="hidden" name="book_id" value="{{ $b->id }}">
+                                    <input type="number" name="qty" value="1" min="1" max="{{ $b->stock }}"
+                                           class="form-control form-control-sm text-center" style="width:64px">
+                                    <button class="btn btn-sm btn-primary px-2" title="Tambah"><i class="bi bi-plus-lg"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="text-center text-muted py-4">Buku tidak ditemukan / stok habis.</td></tr>
+                    @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <style>
+    .pos-books { max-height: 70vh; overflow-y: auto; }
+    .pos-books thead th { position: sticky; top: 0; z-index: 1; }
+    .pos-books .table { table-layout: fixed; width: 100%; }
+    .pos-books td { padding-top: .6rem; padding-bottom: .6rem; }
+    .pos-books .book-title {
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
+    }
+</style>
     </div>
     <div class="col-lg-5">
         <div class="card"><div class="card-body">
