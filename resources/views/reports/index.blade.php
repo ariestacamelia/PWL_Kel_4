@@ -30,7 +30,7 @@
 
 <div class="card"><div class="card-body">
     <h6>Daftar Transaksi ({{ $from->format('d/m/Y') }} – {{ $to->format('d/m/Y') }})</h6>
-    <div class="table-responsive"><table class="table table-sm table-hover align-middle">
+    <div class="table-responsive"><table class="table table-sm table-hover align-middle pp-center-table">
         <thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Kasir</th><th>Metode</th><th>Status Bayar</th><th class="text-end">Total</th><th class="text-end">Aksi</th></tr></thead><tbody>
         @forelse($transactions as $t)
             <tr><td><a href="{{ route('nota.show', $t) }}">{{ $t->invoice_no }}</a></td><td>{{ $t->created_at->format('d/m/Y H:i') }}</td>

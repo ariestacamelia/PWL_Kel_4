@@ -79,8 +79,21 @@
         .stat-icon { font-size:1.9rem; opacity:.85; }
         .table { --bs-table-bg:transparent; --bs-table-hover-bg:rgba(184,147,90,.07); --bs-table-border-color:var(--pp-line); }
         .table thead th { background:var(--pp-sand); color:var(--pp-forest); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; border-bottom:0; padding-top:.8rem; padding-bottom:.8rem; white-space:nowrap; }
-        .card > .table-responsive > .table thead th:first-child, .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
+        /* sudut membulat cukup di pembungkus (overflow memotongnya) -> tidak ada lagi guratan putih di pojok judul kolom */
+        .card > .table-responsive { border-top-left-radius:1rem; border-top-right-radius:1rem; }
         .card > .table-responsive { overflow-x:auto; }
+        /* judul & isi kolom rata tengah (Data Buku, Kategori, User, Pesanan Online, Riwayat, Transaksi, Laporan) */
+        .card > .table-responsive > .table thead th,
+        .card > .table-responsive > .table tbody td,
+        .pp-trx-table thead th, .pp-trx-table tbody td,
+        .pp-center-table thead th, .pp-center-table tbody td { text-align:center !important; vertical-align:middle; }
+        .card > .table-responsive > .table td .d-flex,
+        .pp-trx-table td .d-flex, .pp-center-table td .d-flex { justify-content:center; }
+        /* tabel transaksi: 6 kolom sama lebar supaya jarak antar judul rata */
+        .pp-trx-table { table-layout:fixed; width:100%; min-width:760px; }
+        .pp-trx-table td { overflow:hidden; text-overflow:ellipsis; }
+        /* jarak judul kartu (mis. "Riwayat Pesanan") dengan tabel di bawahnya */
+        .card-body > h6 + .table-responsive { margin-top:.75rem; }
         .table tfoot th { border-top:2px solid var(--pp-line); }
         .form-control, .form-select { border-radius:.7rem; border-color:var(--pp-line); background-color:#fff; padding-top:.55rem; padding-bottom:.55rem; }
         .form-control-sm, .form-select-sm { padding-top:.3rem; padding-bottom:.3rem; border-radius:.55rem; }
@@ -174,6 +187,10 @@
         .pp-auth .card { border-radius:1.4rem; box-shadow:0 24px 50px -28px rgba(31,58,44,.45); }
         .pp-auth h4 { font-size:1.6rem; }
 
+        /* footer selalu menempel di dasar layar (tanpa ruang kosong di bawahnya pada halaman pendek) */
+        body { min-height:100vh; display:flex; flex-direction:column; }
+        body > main.container { flex:1 0 auto; width:100%; }
+        body > .pp-footer { flex-shrink:0; }
         .pp-footer { background:var(--pp-forest); color:#d8d2c0; margin-top:3rem; padding:3rem 0 0; }
         .pp-footer h6 { color:#fff; text-transform:uppercase; letter-spacing:.14em; font-size:.74rem; margin-bottom:1rem; }
         .pp-footer a { color:#d8d2c0; text-decoration:none; font-size:.9rem; }
