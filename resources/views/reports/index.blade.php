@@ -13,8 +13,8 @@
                 @foreach(['paid'=>'Lunas','pending'=>'Pending','failed'=>'Gagal','expired'=>'Kedaluwarsa'] as $k=>$v)<option value="{{ $k }}" @selected($status===$k)>{{ $v }}</option>@endforeach</select></div>
         <div class="col-auto"><button class="btn btn-primary"><i class="bi bi-funnel"></i> Tampilkan</button></div>
         <div class="col-auto ms-auto">
-            <a class="btn btn-success" href="{{ route('admin.reports.excel', request()->query()) }}"><i class="bi bi-file-earmark-excel"></i> Excel</a>
-            <a class="btn btn-danger" href="{{ route('admin.reports.pdf', request()->query()) }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
+            <a data-no-transition class="btn btn-success" href="{{ route('admin.reports.excel', request()->query()) }}"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+            <a data-no-transition class="btn btn-danger" href="{{ route('admin.reports.pdf', request()->query()) }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
         </div>
     </form>
 </div></div>

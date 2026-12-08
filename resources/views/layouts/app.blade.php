@@ -59,7 +59,7 @@
         .pp-nav .nav-link:hover::after { transform:scaleX(1); }
         .pp-nav .dropdown-toggle::after { display:none; }
         .pp-nav .navbar-toggler { border:1px solid var(--pp-line); padding:.35rem .6rem; }
-        @media (min-width:992px) { .pp-nav .container { position:relative; } .pp-nav .pp-nav-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0 !important; } .pp-nav .navbar-collapse { justify-content:flex-end; } }
+        @media (min-width:992px) { .pp-nav .container { position:relative; } .pp-nav .pp-nav-center { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0 !important; } .pp-nav .navbar-collapse { justify-content:flex-end; } .pp-nav .navbar-collapse > .navbar-nav:last-child > .nav-item:last-child > .nav-link { padding-right:0 !important; } .pp-nav .navbar-collapse > .navbar-nav:last-child > .nav-item:last-child > .nav-link::after { right:0; } }
         .pp-nav .navbar-toggler:focus { box-shadow:0 0 0 .2rem rgba(31,58,44,.15); }
         .pp-nav .badge.bg-warning { background:var(--pp-forest) !important; color:#fff !important; border-radius:999px; font-size:.68rem; }
         .pp-nav .badge.bg-light { background:var(--pp-sand) !important; color:var(--pp-forest) !important; border-radius:999px; font-weight:600; }
@@ -97,7 +97,7 @@
         .btn-warning { --bs-btn-bg:var(--pp-gold); --bs-btn-border-color:var(--pp-gold); --bs-btn-color:#fff; --bs-btn-hover-bg:var(--pp-gold-d); --bs-btn-hover-border-color:var(--pp-gold-d); --bs-btn-hover-color:#fff; --bs-btn-active-bg:var(--pp-gold-d); --bs-btn-active-border-color:var(--pp-gold-d); --bs-btn-active-color:#fff; }
         .btn-danger { --bs-btn-bg:var(--pp-terra); --bs-btn-border-color:var(--pp-terra); --bs-btn-hover-bg:#9a4426; --bs-btn-hover-border-color:#9a4426; --bs-btn-active-bg:#8a3c21; --bs-btn-active-border-color:#8a3c21; }
         .btn-outline-danger { --bs-btn-color:var(--pp-terra); --bs-btn-border-color:var(--pp-terra); --bs-btn-hover-bg:var(--pp-terra); --bs-btn-hover-border-color:var(--pp-terra); --bs-btn-active-bg:var(--pp-terra); --bs-btn-active-border-color:var(--pp-terra); }
-        .btn-light { --bs-btn-bg:var(--pp-sand); --bs-btn-border-color:var(--pp-sand); --bs-btn-hover-bg:#e8dcc5; --bs-btn-hover-border-color:#e8dcc5; --bs-btn-color:var(--pp-forest); }
+        .btn-light { --bs-btn-bg:#fff; --bs-btn-border-color:var(--pp-forest); --bs-btn-color:var(--pp-forest); --bs-btn-hover-bg:var(--pp-forest); --bs-btn-hover-border-color:var(--pp-forest); --bs-btn-hover-color:#fff; --bs-btn-active-bg:var(--pp-forest-2); --bs-btn-active-border-color:var(--pp-forest-2); --bs-btn-active-color:#fff; border-width:1.5px; font-weight:600; box-shadow:0 6px 14px -8px rgba(31,58,44,.45); } /* putih + garis hijau agar jelas terpisah dari latar */
         .btn-outline-secondary { --bs-btn-color:var(--pp-ink); --bs-btn-border-color:#cfc4ae; --bs-btn-hover-bg:var(--pp-sand); --bs-btn-hover-border-color:#cfc4ae; --bs-btn-hover-color:var(--pp-forest); --bs-btn-active-bg:var(--pp-sand); --bs-btn-active-color:var(--pp-forest); --bs-btn-active-border-color:#cfc4ae; }
         .btn-check:checked + .btn-outline-primary { color:#fff; }
         .btn-pp-pill { border-radius:999px; padding:.7rem 1.6rem; }
@@ -197,7 +197,7 @@
         .pp-banner-empty small { color:var(--pp-gold); letter-spacing:.08em; }
 
         .pp-no { position:absolute; top:.5rem; right:.5rem; background:var(--pp-forest); color:#fff; font-weight:700; font-size:.72rem; border-radius:999px; padding:.15rem .6rem; z-index:2; }
-        .pp-notif { display:inline-flex; align-items:center; justify-content:center; min-width:1.05rem; height:1.05rem; padding:0 .25rem; margin-left:.3rem; vertical-align:super;
+        .pp-notif { display:inline-flex; align-items:center; justify-content:center; min-width:1.05rem; height:1.05rem; padding:0 .25rem; margin-left:.3rem; vertical-align:baseline; position:relative; top:-.55em;
                     border-radius:999px; background:#d92d20; color:#fff; font-size:.62rem; font-weight:700; line-height:1; letter-spacing:0; box-shadow:0 0 0 2px #fff; animation:pp-ping 2s infinite; }
         @keyframes pp-ping { 0% { box-shadow:0 0 0 2px #fff, 0 0 0 2px rgba(217,45,32,.6); } 70%,100% { box-shadow:0 0 0 2px #fff, 0 0 0 8px rgba(217,45,32,0); } }
         .pp-cover-wrap { position:relative; }
@@ -582,9 +582,9 @@ body.pp-leaving { opacity:0; }
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.reports.index') }}">Laporan</a></li>
                 @endif
                 @if($u?->isKasir())
+                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.pos') }}">Transaksi</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('kasir.orders') }}">Pesanan Online @include('partials.nav-badge', ['n' => $navBadges['pesanan']])</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('kasir.dashboard') }}">Dashboard</a></li>
                 @endif
                 @if($u?->isPembeli())
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('catalog.index') ? 'active' : '' }}" href="{{ route('catalog.index') }}">Beranda</a></li>
@@ -706,7 +706,7 @@ body.pp-leaving { opacity:0; }
         var a = e.target.closest('a[href]');
         if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (a.target && a.target !== '_self') return;
-        if (a.hasAttribute('download') || a.hasAttribute('data-bs-toggle') || a.hasAttribute('data-chat-toggle')) return;
+        if (a.hasAttribute('download') || a.hasAttribute('data-no-transition') || a.hasAttribute('data-bs-toggle') || a.hasAttribute('data-chat-toggle')) return;
         var url;
         try { url = new URL(a.href, location.href); } catch (_) { return; }
         if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
